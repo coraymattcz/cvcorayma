@@ -11,9 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
+    window.__coriTailwindConfig = {
       theme: {
         extend: {
           colors: {
@@ -33,6 +32,12 @@
           }
         }
       }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com" onload="if (window.tailwind) { window.tailwind.config = window.__coriTailwindConfig; }"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = window.__coriTailwindConfig;
     }
   </script>
 
@@ -139,8 +144,9 @@
         </div>
 
         <!-- Logo -->
-        <button onclick="navigateTo('home')" class="text-left focus:outline-none group">
-          <span class="font-serif text-2xl sm:text-3xl tracking-[0.22em] font-medium text-cori-ink group-hover:text-cori-blue transition-colors">
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <img src="https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/LOGO%20CELESTE%20CORI%20BLOSS_page-0001.jpg" onerror="this.style.display='none'" alt="Logo CORI BLOSS" class="h-12 w-auto object-contain rounded-md">
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.22em] font-medium text-cori-ink group-hover:text-cori-blue transition-colors">
             CORI BLOSS
           </span>
         </button>
@@ -220,16 +226,19 @@
         
         <!-- Brand Column -->
         <div class="space-y-4">
-          <button onclick="navigateTo('home')" class="font-serif text-3xl tracking-[0.2em] text-white">CORI BLOSS</button>
+          <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none">
+            <img src="https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/LOGO%20CELESTE%20CORI%20BLOSS_page-0001.jpg" onerror="this.style.display='none'" alt="Logo CORI BLOSS" class="h-12 w-auto object-contain rounded-lg bg-white p-1">
+            <span class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white">CORI BLOSS</span>
+          </button>
           <p class="text-sm text-white/85 leading-relaxed">
             Joyería y accesorios femeninos seleccionados con delicadeza en Arequipa, Perú. Pequeños detalles diseñados para acompañar tus grandes momentos.
           </p>
           <div class="flex items-center space-x-4 pt-2 text-white/90">
-            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">IG</a>
+            <a href="https://www.instagram.com/coribloss.pe?dmpr=MXcweWU4cmIxMWdsYg==" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">IG</a>
             <span class="text-white/40">•</span>
-            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">TT</a>
+            <a href="https://www.tiktok.com/@cori.bloss?_r=1&_t=ZS-9CcQ9XfRnxk" target="_blank" rel="noopener" aria-label="TikTok" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">TT</a>
             <span class="text-white/40">•</span>
-            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">FB</a>
+            <a href="https://www.facebook.com/share/1CypjMz2qi/" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">FB</a>
             <span class="text-white/40">•</span>
             <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">PI</a>
           </div>
@@ -265,6 +274,11 @@
           <h4 class="font-sans text-xs uppercase tracking-[0.18em] font-semibold text-white mb-5">Contacto & Envíos</h4>
           <p class="text-sm text-white/85">Arequipa, Perú<br/>Envíos a todo el Perú y recojo coordinado en Arequipa.</p>
           <p class="text-sm text-white/85">hola@coribloss.pe</p>
+          <p class="text-sm text-white/85">
+            <a href="https://wa.me/51950344084?text=Hola%20Cori%20Bloss%20%E2%9C%A8%2C%20vi%20su%20tienda%20virtual%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20sus%20joyas." target="_blank" rel="noopener" class="hover:text-cori-cream underline underline-offset-4 transition-colors">
+              WhatsApp: +51 950 344 084
+            </a>
+          </p>
           <div class="pt-2">
             <p class="text-[11px] uppercase tracking-[0.15em] text-white/75 mb-2">Medios de pago aceptados</p>
             <div class="flex flex-wrap gap-2">
@@ -278,7 +292,7 @@
 
       <div class="mt-14 pt-8 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
         <p>© 2026 CORI BLOSS — Arequipa, Perú. Todos los derechos reservados.</p>
-        <p class="text-[11px]">Tienda virtual demostrativa • Experiencia e-commerce interactiva</p>
+        <p class="text-[11px]">Joyería & Accesorios Femeninos • Arequipa, Perú</p>
       </div>
     </div>
   </footer>
@@ -308,7 +322,7 @@
       <!-- Kit Care & Shine Upsell inside Cart -->
       <div id="cart-upsell-box" class="hidden mx-6 mb-4 p-4 bg-cori-creamLight rounded-xl border border-cori-cream">
         <div class="flex items-center gap-3">
-          <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=160&q=80" onerror="this.src='https://placehold.co/160x160/ece8e4/1e232a?text=Kit'" alt="Kit Care & Shine" class="w-14 h-14 object-cover rounded-lg">
+          <img src="https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%2010.34.54%20PM.jpeg" onerror="this.src='https://placehold.co/160x160/ece8e4/1e232a?text=Kit'" alt="Kit Care & Shine" class="w-14 h-14 object-cover rounded-lg">
           <div class="flex-1 min-w-0">
             <p class="text-[10px] uppercase tracking-[0.15em] text-cori-blue font-semibold">Complemento ideal</p>
             <p class="text-sm font-medium text-cori-ink truncate">Kit Care & Shine</p>
@@ -400,7 +414,7 @@
       <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-cori-cream overflow-hidden">
         <div class="px-6 py-5 bg-cori-cream/60 border-b border-cori-cream flex items-center justify-between">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.2em] text-cori-blue font-semibold">Espacio Personal (Demo)</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-cori-blue font-semibold">Espacio Personal</p>
             <h3 class="font-serif text-2xl text-cori-ink">Mi Cuenta Cori Bloss</h3>
           </div>
           <button onclick="closeAccountModal()" class="p-2 text-cori-muted hover:text-cori-ink rounded-full">
@@ -413,7 +427,7 @@
         <div class="flex border-b border-cori-cream px-6 space-x-6 text-xs uppercase tracking-[0.15em]">
           <button onclick="switchAccountTab('profile')" id="acc-tab-profile" class="py-3.5 border-b-2 border-cori-blue text-cori-ink font-medium">Perfil</button>
           <button onclick="switchAccountTab('favorites')" id="acc-tab-favorites" class="py-3.5 border-b-2 border-transparent text-cori-muted hover:text-cori-ink">Favoritos</button>
-          <button onclick="switchAccountTab('orders')" id="acc-tab-orders" class="py-3.5 border-b-2 border-transparent text-cori-muted hover:text-cori-ink">Pedidos Demo</button>
+          <button onclick="switchAccountTab('orders')" id="acc-tab-orders" class="py-3.5 border-b-2 border-transparent text-cori-muted hover:text-cori-ink">Mis Pedidos</button>
         </div>
         <div id="account-modal-body" class="p-6 max-h-[65vh] overflow-y-auto"></div>
       </div>
@@ -452,6 +466,19 @@
     // =========================================================================
     // 1. MODULAR DATA CATALOG (Fácil de ampliar sin modificar la estructura)
     // =========================================================================
+    const PRODUCT_PHOTOS = {
+      p1: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%2010.34.54%20PM%20(1).jpeg',
+      p2: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%2010.34.54%20PM%20(2).jpeg',
+      p3: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%2010.34.54%20PM.jpeg',
+      p4: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%2010.36.13%20PM%20(1).jpeg',
+      p5: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%2010.36.13%20PM.jpeg',
+      p6: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%206.01.26%20PM.jpeg',
+      p7: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%206.01.29%20PM%20(1).jpeg',
+      p8: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%206.01.55%20PM%20(1).jpeg',
+      p9: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%206.02.57%20PM%20(1).jpeg',
+      p10: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%206.03.00%20PM.jpeg'
+    };
+
     const PRODUCTS = [
       {
         id: 'aretes-gold-blossom',
@@ -467,10 +494,7 @@
         materials: 'Acero inoxidable hipoalergénico con baño de oro 18k resistente al uso diario.',
         shortDesc: 'Aretes delicados de silueta floral orgánica que iluminan el rostro con sutileza.',
         description: 'Los Aretes Gold Blossom son el sello clásico de Cori Bloss. Su diseño ligero con curvas suaves refleja la luz de manera natural, convirtiéndolos en el aliado perfecto tanto para tu rutina diaria como para celebraciones especiales.',
-        images: [
-          'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p1, PRODUCT_PHOTOS.p2]
       },
       {
         id: 'set-shine-premium',
@@ -486,10 +510,7 @@
         materials: 'Acero inoxidable bañado en oro 18k + presentación de lujo Cori Bloss.',
         shortDesc: 'Incluye Aretes Gold Blossom, pulsera, collar, caja premium, bolsa exclusiva y tarjeta personalizada.',
         description: 'Nuestra experiencia de regalo más completa. El Set Shine Premium reúne los icónicos Aretes Gold Blossom junto a una pulsera y collar en armonía dorada. Se entrega en nuestra caja rígida premium, bolsa exclusiva de la marca y tarjeta personalizada lista para sorprender.',
-        images: [
-          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p2, PRODUCT_PHOTOS.p3]
       },
       {
         id: 'kit-care-shine',
@@ -505,10 +526,7 @@
         materials: 'Organizador acolchado, paño de microfibra ultrafina, solución limpiadora suave y bolsa de viaje.',
         shortDesc: 'Organizador, paño de microfibra, limpiador para acero inoxidable y bolsa de viaje premium.',
         description: 'Prolonga el brillo original de tus piezas favoritas. El Kit Care & Shine ha sido diseñado como el complemento ideal para cuidar, limpiar y transportar tus joyas de acero inoxidable de forma segura en cada viaje o en tu tocador.',
-        images: [
-          'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p3, PRODUCT_PHOTOS.p4]
       },
       {
         id: 'collar-luz-serena',
@@ -524,10 +542,7 @@
         materials: 'Acero inoxidable 316L hipoalergénico con dije minimalista y cadena ajustable (40 + 5 cm).',
         shortDesc: 'Cadena fina con destello sutil pensada para usar sola o en layering.',
         description: 'Un collar atemporal de líneas limpias que descansa suavemente sobre la clavícula. Su cadena regulable permite combinarlo fácilmente con otros collares de distintas alturas para lograr un estilo editorial sin esfuerzo.',
-        images: [
-          'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p4, PRODUCT_PHOTOS.p5]
       },
       {
         id: 'pulsera-brisa-fina',
@@ -543,10 +558,7 @@
         materials: 'Acero inoxidable con baño PVD de larga duración y broche tipo langosta.',
         shortDesc: 'Eslabones delicados que acompañan el movimiento natural de tu muñeca.',
         description: 'Diseñada para quienes aman los detalles discretos. La Pulsera Brisa Fina aporta un brillo cálido y elegante que se adapta tanto a un look de oficina como a una cena especial.',
-        images: [
-          'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p5, PRODUCT_PHOTOS.p6]
       },
       {
         id: 'aretes-perla-alba',
@@ -562,10 +574,7 @@
         materials: 'Acero inoxidable hipoalergénico con perla cultivada de agua dulce de forma orgánica.',
         shortDesc: 'La reinterpretación moderna de la perla clásica con caída delicada.',
         description: 'Cada perla posee un matiz único que aporta luminosidad inmediata. Los Aretes Perla Alba equilibran romanticismo y modernidad minimalista.',
-        images: [
-          'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p6, PRODUCT_PHOTOS.p7]
       },
       {
         id: 'collar-luna-plata',
@@ -581,10 +590,7 @@
         materials: 'Acero inoxidable 316L acabado espejo plateado de alta resistencia.',
         shortDesc: 'Brillo frío y sofisticado ideal para subtonos fríos y looks monocromáticos.',
         description: 'Pensado especialmente para armonizar con paletas de colorimetría fría y neutra. Su acabado plateado espejo resalta la frescura natural de la piel.',
-        images: [
-          'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p7, PRODUCT_PHOTOS.p8]
       },
       {
         id: 'pulsera-aura-plata',
@@ -600,10 +606,7 @@
         materials: 'Acero inoxidable pulido acabado plata brillante, resistente al agua.',
         shortDesc: 'Pulsera rígida abierta de perfil ultrafino y estética contemporánea.',
         description: 'Una pieza escultórica pero sutil que estiliza la muñeca. Perfecta para combinar con relojes minimalistas o llevar sola como protagonista.',
-        images: [
-          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p8, PRODUCT_PHOTOS.p9]
       },
       {
         id: 'aretes-argolla-escultura',
@@ -619,10 +622,7 @@
         materials: 'Acero inoxidable hueco ultraligero con cierre click seguro.',
         shortDesc: 'Argollas de volumen suave inspiradas en la joyería editorial europea.',
         description: 'Con un volumen favorecedor pero sorprendentemente ligeras, las Argollas Escultura elevan cualquier atuendo básico en segundos.',
-        images: [
-          'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p9, PRODUCT_PHOTOS.p10]
       },
       {
         id: 'set-armonia-diaria',
@@ -638,10 +638,7 @@
         materials: 'Acero inoxidable 316L. Incluye collar layering, argollas minimalistas y caja de regalo.',
         shortDesc: 'Combinación curada para quienes buscan elegancia sin esfuerzo cada mañana.',
         description: 'Un set pensado para simplificar tu ritual diario. Combina un collar de doble textura con argollas sutiles en el acabado que mejor armonice con tu colorimetría.',
-        images: [
-          'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p10, PRODUCT_PHOTOS.p1]
       },
       {
         id: 'collar-petalo-rosa',
@@ -657,10 +654,7 @@
         materials: 'Acero inoxidable con baño en oro rosa 18k y acabado satinado.',
         shortDesc: 'Tonalidad cálida y romántica con un dije orgánico delicado.',
         description: 'El Collar Pétalo Rosa aporta un matiz suave y femenino que favorece especialmente a pieles de subtono neutro y cálido.',
-        images: [
-          'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=900&q=85',
-          'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85'
-        ]
+        images: [PRODUCT_PHOTOS.p4, PRODUCT_PHOTOS.p6]
       }
     ];
 
@@ -670,28 +664,28 @@
         title: 'Esencia Dorada',
         subtitle: 'Calidez y luminosidad atemporal',
         description: 'Piezas bañadas en oro 18k de líneas orgánicas diseñadas para iluminar el rostro con naturalidad.',
-        image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=85'
+        image: PRODUCT_PHOTOS.p1
       },
       {
         id: 'minimalismo-diario',
         title: 'Minimalismo Diario',
         subtitle: 'Sutileza para cada momento',
         description: 'Joyas ligeras, versátiles y resistentes al ritmo diario, en acabados plateados y dorados.',
-        image: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=1000&q=85'
+        image: PRODUCT_PHOTOS.p5
       },
       {
         id: 'regalos-shine',
         title: 'Regalos Shine',
         subtitle: 'Detalles inolvidables',
         description: 'Sets curados con presentación de lujo, caja rígida, bolsa exclusiva y tarjeta personalizada.',
-        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=85'
+        image: PRODUCT_PHOTOS.p2
       },
       {
         id: 'cuidado-brillo',
         title: 'Cuidado & Brillo',
         subtitle: 'Rituales para preservar tus piezas',
         description: 'Complementos diseñados para mantener tus accesorios impecables como el primer día.',
-        image: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1000&q=85'
+        image: PRODUCT_PHOTOS.p3
       }
     ];
 
@@ -775,7 +769,7 @@
         rating: 5,
         productId: 'aretes-gold-blossom',
         productName: 'Aretes Gold Blossom',
-        photo: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85',
+        photo: PRODUCT_PHOTOS.p1,
         avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80',
         text: 'Los Aretes Gold Blossom son súper ligeros y tienen un brillo precioso. El empaque llegó impecable, se nota el cariño en cada detalle.'
       },
@@ -785,7 +779,7 @@
         rating: 5,
         productId: 'set-shine-premium',
         productName: 'Set Shine Premium',
-        photo: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85',
+        photo: PRODUCT_PHOTOS.p2,
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
         text: 'Compré el Set Shine Premium para el cumpleaños de mi hermana y quedó encantada. La caja y la tarjeta personalizada lo hicieron inolvidable.'
       },
@@ -795,7 +789,7 @@
         rating: 5,
         productId: 'collar-luz-serena',
         productName: 'Collar Luz Serena',
-        photo: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=700&q=85',
+        photo: PRODUCT_PHOTOS.p4,
         avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=160&q=80',
         text: 'Me encantó el test de colorimetría. Siempre dudaba entre dorado y plateado, y las recomendaciones me ayudaron muchísimo a elegir.'
       }
@@ -872,7 +866,8 @@
         step: 0,
         answers: []
       },
-      founderPhoto: localStorage.getItem('cori_founder_photo') || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85'
+      founderPhoto: localStorage.getItem('cori_founder_photo_v2') || 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/2632113c-9563-4a1f-933d-a648752ef6ce.png',
+      founderSecondaryPhoto: 'https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/WhatsApp%20Image%202026-07-13%20at%206.39.57%20PM%20(1).jpeg'
     };
 
     // Permite probar tu propia foto de fundadora directamente desde tu dispositivo
@@ -883,7 +878,7 @@
       reader.onload = function(e) {
         state.founderPhoto = e.target.result;
         try {
-          localStorage.setItem('cori_founder_photo', state.founderPhoto);
+          localStorage.setItem('cori_founder_photo_v2', state.founderPhoto);
         } catch (err) {
           // Si la imagen es muy pesada para localStorage, igual se muestra en esta sesión
         }
@@ -901,22 +896,27 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
               
               <!-- Fotografía protagonista de la fundadora -->
-              <div class="lg:col-span-5 relative">
+              <div class="lg:col-span-5 relative pb-8 sm:pb-10">
                 <div class="relative rounded-2xl overflow-hidden bg-cori-creamLight aspect-[4/5] shadow-lg border border-cori-cream">
                   <img src="${state.founderPhoto}" onerror="this.src='https://placehold.co/800x1000/ece8e4/7690bc?text=Fundadora+Cori+Bloss'" alt="Fundadora de Cori Bloss" class="w-full h-full object-cover object-center">
                   
                   <!-- Botón sutil para cargar tu foto real en vista previa -->
-                  <label class="absolute bottom-4 right-4 cursor-pointer px-3.5 py-2 bg-white/90 backdrop-blur-sm text-cori-ink hover:bg-cori-blue hover:text-white text-[11px] uppercase tracking-[0.14em] rounded-lg shadow-md transition-colors flex items-center gap-2">
+                  <label class="absolute top-4 right-4 cursor-pointer px-3.5 py-2 bg-white/90 backdrop-blur-sm text-cori-ink hover:bg-cori-blue hover:text-white text-[11px] uppercase tracking-[0.14em] rounded-lg shadow-md transition-colors flex items-center gap-2">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                     </svg>
-                    <span>Subir mi foto</span>
+                    <span>Cambiar foto</span>
                     <input type="file" accept="image/*" onchange="handleFounderPhotoUpload(event)" class="hidden">
                   </label>
                 </div>
 
+                <!-- Segunda fotografía editorial de la fundadora -->
+                <div class="absolute bottom-0 right-4 sm:-right-6 w-32 sm:w-40 aspect-[4/5] rounded-xl overflow-hidden border-4 border-white shadow-xl bg-cori-creamLight">
+                  <img src="${state.founderSecondaryPhoto}" onerror="this.style.display='none'" alt="Fundadora Cori Bloss detalle" class="w-full h-full object-cover object-center">
+                </div>
+
                 <!-- Tarjeta flotante decorativa en color principal #7690bc -->
-                <div class="hidden sm:block absolute -bottom-5 -left-5 bg-cori-blue text-white px-6 py-4 rounded-xl shadow-lg">
+                <div class="hidden sm:block absolute bottom-4 -left-5 bg-cori-blue text-white px-6 py-4 rounded-xl shadow-lg">
                   <p class="font-serif italic text-xl">Cori Bloss</p>
                   <p class="text-[10px] uppercase tracking-[0.18em] text-white/85 mt-0.5">Arequipa, Perú</p>
                 </div>
@@ -935,7 +935,7 @@
 
                 <div class="space-y-4 text-sm sm:text-base text-cori-muted leading-relaxed">
                   <p>
-                    Hola, soy <strong class="text-cori-ink">[Tu Nombre]</strong>, fundadora y directora creativa de Cori Bloss en Arequipa. Esta tienda nació de mi pasión por los accesorios delicados, la estética minimalista y el poder que tienen las joyas para reflejar quiénes somos sin decir una sola palabra.
+                    Hola, soy <strong class="text-cori-ink">Corayma Yanira Ttito Cruz</strong>, fundadora y directora creativa de Cori Bloss en Arequipa. Esta tienda nació de mi pasión por los accesorios delicados, la estética minimalista y el poder que tienen las joyas para reflejar quiénes somos sin decir una sola palabra.
                   </p>
                   <p>
                     Cada pieza que ves en nuestro catálogo es elegida personalmente pensando en la ligereza, la calidad del acero inoxidable y en cómo armoniza con tu colorimetría natural. Gracias por permitirme acompañarte en tus pequeños y grandes momentos.
@@ -944,7 +944,7 @@
 
                 <div class="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-cori-cream">
                   <div>
-                    <p class="font-serif italic text-3xl text-cori-ink">[Tu Nombre]</p>
+                    <p class="font-serif italic text-3xl text-cori-ink">Corayma Yanira Ttito Cruz</p>
                     <p class="text-xs uppercase tracking-[0.16em] text-cori-muted mt-0.5">Fundadora • CORI BLOSS</p>
                   </div>
                   ${isHome ? `
@@ -1291,17 +1291,17 @@
     function renderHomeView() {
       const featuredProducts = PRODUCTS.filter(p => p.featured).slice(0, 4);
       const categories = [
-        { name: 'Aretes', img: 'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=800&q=85', desc: 'Luminosidad cerca de tu rostro' },
-        { name: 'Collares', img: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=800&q=85', desc: 'Delicadeza en cada capa' },
-        { name: 'Pulseras', img: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=85', desc: 'Sutileza en movimiento' },
-        { name: 'Sets de joyería', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85', desc: 'Regalos con presentación premium' }
+        { name: 'Aretes', img: PRODUCT_PHOTOS.p1, desc: 'Luminosidad cerca de tu rostro' },
+        { name: 'Collares', img: PRODUCT_PHOTOS.p4, desc: 'Delicadeza en cada capa' },
+        { name: 'Pulseras', img: PRODUCT_PHOTOS.p5, desc: 'Sutileza en movimiento' },
+        { name: 'Sets de joyería', img: PRODUCT_PHOTOS.p2, desc: 'Regalos con presentación premium' }
       ];
 
       return `
         <!-- HERO SECTION -->
         <section class="relative min-h-[88vh] flex items-center bg-cori-creamLight overflow-hidden">
           <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1800&q=85" onerror="this.src='https://placehold.co/1800x1000/ece8e4/1e232a?text=CORI+BLOSS'" alt="CORI BLOSS Editorial" class="w-full h-full object-cover object-center">
+            <img src="https://raw.githubusercontent.com/coraymattcz/cvcorayma/main/829123768_122096448123500705_1646517290161092826_n.jpg" onerror="this.src='https://placehold.co/1800x1000/ece8e4/1e232a?text=CORI+BLOSS'" alt="CORI BLOSS Editorial" class="w-full h-full object-cover object-center">
             <div class="absolute inset-0 bg-gradient-to-r from-cori-ink/60 via-cori-ink/30 to-transparent"></div>
           </div>
 
@@ -1432,9 +1432,6 @@
               <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Comunidad & Recomendaciones</p>
               <h2 class="font-serif text-4xl sm:text-5xl text-cori-ink">Lo que dicen nuestras clientas</h2>
             </div>
-            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-cori-cream text-[11px] text-cori-muted self-start sm:self-auto">
-              Contenido de demostración
-            </span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -1443,9 +1440,6 @@
                 <!-- Fotografía editorial de la joya / clienta -->
                 <div class="relative editorial-img-wrap aspect-[4/3] bg-cori-cream cursor-pointer" onclick="navigateTo('product-detail', '${t.productId}')">
                   <img src="${t.photo}" onerror="this.src='https://placehold.co/700x525/ece8e4/7690bc?text=${encodeURIComponent(t.productName)}'" alt="${t.productName}" class="w-full h-full object-cover">
-                  <span class="absolute top-3 right-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm text-[10px] uppercase tracking-[0.12em] text-cori-muted rounded-md">
-                    Demo
-                  </span>
                 </div>
 
                 <!-- Contenido del testimonio -->
@@ -1465,7 +1459,7 @@
                     <img src="${t.avatar}" onerror="this.src='https://placehold.co/100x100/7690bc/ffffff?text=${encodeURIComponent(t.name.charAt(0))}'" alt="${t.name}" class="w-10 h-10 rounded-full object-cover border-2 border-cori-blue/30">
                     <div>
                       <p class="text-xs font-semibold text-cori-ink">${t.name}</p>
-                      <p class="text-[11px] text-cori-muted">${t.location} • Clienta verificada (Demo)</p>
+                      <p class="text-[11px] text-cori-muted">${t.location} • Clienta verificada</p>
                     </div>
                   </div>
                 </div>
@@ -1784,6 +1778,24 @@
             </div>
           </div>
 
+          <!-- Misión y Visión -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+            <div class="p-8 sm:p-10 bg-white border border-cori-cream rounded-2xl shadow-xs space-y-4">
+              <p class="text-xs uppercase tracking-[0.22em] text-cori-blue font-semibold">Nuestro Propósito</p>
+              <h3 class="font-serif text-3xl sm:text-4xl text-cori-ink">Misión</h3>
+              <p class="text-sm sm:text-base text-cori-muted leading-relaxed">
+                Ofrecer joyería y accesorios femeninos seleccionados con delicadeza, calidad y estética minimalista, brindando una experiencia de compra cercana y personalizada que, a través de la colorimetría, ayude a cada mujer a resaltar su esencia natural en sus pequeños y grandes momentos.
+              </p>
+            </div>
+            <div class="p-8 sm:p-10 bg-cori-blue text-white rounded-2xl shadow-sm space-y-4">
+              <p class="text-xs uppercase tracking-[0.22em] text-cori-cream font-semibold">Hacia Dónde Vamos</p>
+              <h3 class="font-serif text-3xl sm:text-4xl text-white">Visión</h3>
+              <p class="text-sm sm:text-base text-white/90 leading-relaxed">
+                Consolidarnos como una marca referente de joyería femenina en Arequipa y en todo el Perú, reconocida por nuestra identidad editorial, el cuidado en cada detalle y por transformar la elección de accesorios en una experiencia auténtica, memorable y llena de estilo.
+              </p>
+            </div>
+          </div>
+
           <!-- Presentación de la Fundadora -->
           ${renderFounderSection(false)}
 
@@ -1913,7 +1925,7 @@
                 </button>
               </form>
               <div id="contact-success" class="hidden mt-6 p-5 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-emerald-900">
-                ¡Gracias por escribirnos! Hemos recibido tu mensaje de demostración correctamente. Te responderemos a la brevedad.
+                ¡Gracias por escribirnos! Hemos recibido tu mensaje correctamente. Te responderemos a la brevedad.
               </div>
             </div>
 
@@ -1924,20 +1936,20 @@
                 <div class="space-y-3 text-sm text-cori-muted">
                   <p><strong class="text-cori-ink">Ubicación:</strong> Arequipa, Perú (Tienda Virtual)</p>
                   <p><strong class="text-cori-ink">Horario de atención:</strong> Lunes a Sábado, 9:00 a.m. – 7:00 p.m.</p>
+                  <p><strong class="text-cori-ink">WhatsApp:</strong> +51 950 344 084</p>
                   <p><strong class="text-cori-ink">Correo:</strong> hola@coribloss.pe</p>
                 </div>
-                <a href="https://wa.me/51900000000?text=Hola%20Cori%20Bloss%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20sus%20joyas." target="_blank" rel="noopener" class="block w-full text-center py-3.5 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blueDark transition-colors">
+                <a href="https://wa.me/51950344084?text=Hola%20Cori%20Bloss%20%E2%9C%A8%2C%20vi%20su%20tienda%20virtual%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20sus%20joyas." target="_blank" rel="noopener" class="block w-full text-center py-3.5 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blueDark transition-colors">
                   Escribir por WhatsApp
                 </a>
-                <p class="text-[11px] text-cori-muted text-center">[Enlace de WhatsApp configurable con el número oficial de la marca]</p>
               </div>
 
               <div class="p-8 bg-white rounded-2xl border border-cori-cream space-y-4">
                 <h3 class="font-serif text-2xl text-cori-ink">Síguenos</h3>
                 <div class="grid grid-cols-2 gap-3 text-xs uppercase tracking-[0.14em]">
-                  <a href="https://instagram.com" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">Instagram</a>
-                  <a href="https://tiktok.com" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">TikTok</a>
-                  <a href="https://facebook.com" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">Facebook</a>
+                  <a href="https://www.instagram.com/coribloss.pe?dmpr=MXcweWU4cmIxMWdsYg==" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">Instagram</a>
+                  <a href="https://www.tiktok.com/@cori.bloss?_r=1&_t=ZS-9CcQ9XfRnxk" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">TikTok</a>
+                  <a href="https://www.facebook.com/share/1CypjMz2qi/" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">Facebook</a>
                   <a href="https://pinterest.com" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">Pinterest</a>
                 </div>
               </div>
@@ -1968,14 +1980,14 @@
             <div class="bg-white border border-cori-cream rounded-2xl p-8 sm:p-12 text-center space-y-6 shadow-sm">
               <div class="w-16 h-16 mx-auto rounded-full bg-cori-blue/15 text-cori-blue flex items-center justify-center text-2xl">✓</div>
               <div>
-                <p class="text-xs uppercase tracking-[0.2em] text-cori-blue font-semibold">Pedido de demostración registrado</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-cori-blue font-semibold">Pedido registrado</p>
                 <h1 class="font-serif text-4xl sm:text-5xl text-cori-ink mt-2">¡Gracias por tu pedido, ${o.customer.fullName.split(' ')[0]}!</h1>
-                <p class="text-sm text-cori-muted mt-2">Número de pedido demo: <strong class="text-cori-ink">${o.id}</strong></p>
+                <p class="text-sm text-cori-muted mt-2">Número de pedido: <strong class="text-cori-ink">${o.id}</strong></p>
               </div>
 
               <div class="p-4 bg-cori-creamLight rounded-xl text-xs text-cori-muted">
                 <strong>Estado:</strong> ${o.status}<br/>
-                Este es un flujo de compra demostrativo. No se ha realizado ningún cobro real.
+                Nos pondremos en contacto contigo para coordinar la confirmación del pago y la entrega de tu pedido.
               </div>
 
               <div class="text-left border-t border-b border-cori-cream py-6 space-y-4 text-sm">
@@ -2020,9 +2032,9 @@
 
       return `
         <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <!-- Demo Banner -->
+          <!-- Checkout Info Banner -->
           <div class="mb-8 p-4 bg-cori-blue/10 border border-cori-blue/25 rounded-xl flex items-center justify-between gap-4 text-xs text-cori-ink">
-            <span><strong>Proceso de compra de demostración:</strong> Explora el flujo completo paso a paso. No se realizan cobros reales.</span>
+            <span><strong>Proceso de compra:</strong> Completa tus datos paso a paso para registrar tu pedido en Cori Bloss.</span>
             <button onclick="navigateTo('products')" class="underline text-cori-blue whitespace-nowrap">Seguir comprando</button>
           </div>
 
@@ -2241,9 +2253,9 @@
       const subtotal = getCartSubtotal();
       const shipping = getShippingCost();
       const order = {
-        id: `CB-DEMO-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+        id: `CB-2026-${Math.floor(1000 + Math.random() * 9000)}`,
         date: new Date().toLocaleDateString('es-PE'),
-        status: 'Pedido de demostración registrado — Pendiente de coordinación',
+        status: 'Pedido registrado — Pendiente de coordinación',
         items: [...state.cart],
         subtotal,
         shipping,
@@ -2269,7 +2281,7 @@
       state.cart = [];
       saveState();
       setCheckoutStep(6);
-      showToast('Pedido de demostración confirmado');
+      showToast('Pedido confirmado con éxito');
     }
 
     // =========================================================================
@@ -2468,7 +2480,7 @@
           body.innerHTML = `
             <div class="space-y-5">
               <div class="p-5 bg-cori-creamLight rounded-xl border border-cori-cream">
-                <p class="text-xs uppercase tracking-wider text-cori-blue mb-1">Sesión activa (Demo)</p>
+                <p class="text-xs uppercase tracking-wider text-cori-blue mb-1">Sesión activa</p>
                 <p class="font-serif text-2xl text-cori-ink">${state.user.name}</p>
                 <p class="text-sm text-cori-muted">${state.user.email}</p>
               </div>
@@ -2478,7 +2490,7 @@
         } else {
           body.innerHTML = `
             <form onsubmit="loginDemoUser(event)" class="space-y-4">
-              <p class="text-xs text-cori-muted">Inicia sesión o regístrate en modo demostración para guardar tu nombre en tus pedidos.</p>
+              <p class="text-xs text-cori-muted">Inicia sesión o regístrate para guardar tus datos y consultar tus pedidos.</p>
               <div>
                 <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1">Nombre</label>
                 <input type="text" id="demo-user-name" required placeholder="Ej. Sofía Paredes" class="w-full px-4 py-2.5 text-sm border border-cori-cream rounded-lg">
@@ -2488,7 +2500,7 @@
                 <input type="email" id="demo-user-email" required placeholder="sofia@correo.com" class="w-full px-4 py-2.5 text-sm border border-cori-cream rounded-lg">
               </div>
               <button type="submit" class="w-full py-3 bg-cori-ink text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blue transition-colors">
-                Ingresar (Modo Demo)
+                Ingresar
               </button>
             </form>
           `;
@@ -2512,7 +2524,7 @@
         }
       } else if (tab === 'orders') {
         if (state.orders.length === 0) {
-          body.innerHTML = `<p class="text-sm text-cori-muted text-center py-8">Todavía no has realizado pedidos de demostración.</p>`;
+          body.innerHTML = `<p class="text-sm text-cori-muted text-center py-8">Todavía no has realizado ningún pedido.</p>`;
         } else {
           body.innerHTML = `<div class="space-y-4">` + state.orders.map(o => `
             <div class="p-4 border border-cori-cream rounded-xl space-y-2 text-xs">
