@@ -871,8 +871,99 @@
       colorimetry: {
         step: 0,
         answers: []
-      }
+      },
+      founderPhoto: localStorage.getItem('cori_founder_photo') || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85'
     };
+
+    // Permite probar tu propia foto de fundadora directamente desde tu dispositivo
+    function handleFounderPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.founderPhoto = e.target.result;
+        try {
+          localStorage.setItem('cori_founder_photo', state.founderPhoto);
+        } catch (err) {
+          // Si la imagen es muy pesada para localStorage, igual se muestra en esta sesión
+        }
+        renderCurrentView();
+        showToast('Foto de la fundadora actualizada');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Sección reutilizable: Presentación de la Fundadora
+    function renderFounderSection(isHome = false) {
+      return `
+        <section class="${isHome ? 'bg-cori-cream/45 py-24 my-8' : 'py-6'}">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+              
+              <!-- Fotografía protagonista de la fundadora -->
+              <div class="lg:col-span-5 relative">
+                <div class="relative rounded-2xl overflow-hidden bg-cori-creamLight aspect-[4/5] shadow-lg border border-cori-cream">
+                  <img src="${state.founderPhoto}" onerror="this.src='https://placehold.co/800x1000/ece8e4/7690bc?text=Fundadora+Cori+Bloss'" alt="Fundadora de Cori Bloss" class="w-full h-full object-cover object-center">
+                  
+                  <!-- Botón sutil para cargar tu foto real en vista previa -->
+                  <label class="absolute bottom-4 right-4 cursor-pointer px-3.5 py-2 bg-white/90 backdrop-blur-sm text-cori-ink hover:bg-cori-blue hover:text-white text-[11px] uppercase tracking-[0.14em] rounded-lg shadow-md transition-colors flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                    </svg>
+                    <span>Subir mi foto</span>
+                    <input type="file" accept="image/*" onchange="handleFounderPhotoUpload(event)" class="hidden">
+                  </label>
+                </div>
+
+                <!-- Tarjeta flotante decorativa en color principal #7690bc -->
+                <div class="hidden sm:block absolute -bottom-5 -left-5 bg-cori-blue text-white px-6 py-4 rounded-xl shadow-lg">
+                  <p class="font-serif italic text-xl">Cori Bloss</p>
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-white/85 mt-0.5">Arequipa, Perú</p>
+                </div>
+              </div>
+
+              <!-- Historia y mensaje personal de la fundadora -->
+              <div class="lg:col-span-7 space-y-6 lg:pl-4">
+                <div class="space-y-2">
+                  <p class="text-xs uppercase tracking-[0.22em] text-cori-blue font-semibold">Detrás de la marca</p>
+                  <h2 class="font-serif text-4xl sm:text-5xl text-cori-ink leading-tight">Conoce a la fundadora</h2>
+                </div>
+
+                <blockquote class="font-serif italic text-2xl text-cori-blue leading-snug border-l-2 border-cori-blue pl-5">
+                  «Creé Cori Bloss con el sueño de que cada mujer encuentre en un pequeño detalle esa chispa de seguridad y elegancia que ilumina sus días.»
+                </blockquote>
+
+                <div class="space-y-4 text-sm sm:text-base text-cori-muted leading-relaxed">
+                  <p>
+                    Hola, soy <strong class="text-cori-ink">[Tu Nombre]</strong>, fundadora y directora creativa de Cori Bloss en Arequipa. Esta tienda nació de mi pasión por los accesorios delicados, la estética minimalista y el poder que tienen las joyas para reflejar quiénes somos sin decir una sola palabra.
+                  </p>
+                  <p>
+                    Cada pieza que ves en nuestro catálogo es elegida personalmente pensando en la ligereza, la calidad del acero inoxidable y en cómo armoniza con tu colorimetría natural. Gracias por permitirme acompañarte en tus pequeños y grandes momentos.
+                  </p>
+                </div>
+
+                <div class="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-cori-cream">
+                  <div>
+                    <p class="font-serif italic text-3xl text-cori-ink">[Tu Nombre]</p>
+                    <p class="text-xs uppercase tracking-[0.16em] text-cori-muted mt-0.5">Fundadora • CORI BLOSS</p>
+                  </div>
+                  ${isHome ? `
+                    <button onclick="navigateTo('about')" class="px-6 py-3 bg-cori-blue text-white text-xs uppercase tracking-[0.16em] rounded-lg hover:bg-cori-blueDark transition-colors">
+                      Leer nuestra historia
+                    </button>
+                  ` : `
+                    <button onclick="openColorimetryModal()" class="px-6 py-3 bg-cori-blue text-white text-xs uppercase tracking-[0.16em] rounded-lg hover:bg-cori-blueDark transition-colors">
+                      Descubre tu colorimetría
+                    </button>
+                  `}
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      `;
+    }
 
     function saveState() {
       localStorage.setItem('cori_cart', JSON.stringify(state.cart));
@@ -1331,6 +1422,9 @@
           </div>
         </section>
 
+        <!-- SECCIÓN: PRESENTACIÓN DE LA FUNDADORA -->
+        ${renderFounderSection(true)}
+
         <!-- SECTION G: OPINIONES DE CLIENTES CON FOTOGRAFÍAS -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
@@ -1689,6 +1783,9 @@
               </p>
             </div>
           </div>
+
+          <!-- Presentación de la Fundadora -->
+          ${renderFounderSection(false)}
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
             <div class="p-8 bg-cori-creamLight rounded-2xl border border-cori-cream space-y-3">
