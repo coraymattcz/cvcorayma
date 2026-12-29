@@ -1,829 +1,2476 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corayma Yanira Tito Cruz | Portafolio Profesional</title>
-    <style>
-        /* Variables de color */
-        :root {
-            --color-primary: #7690bc;   /* Azul grisáceo principal */
-            --color-bg: #ece8e4;        /* Fondo beige claro */
-            --color-secondary: #a7a7a7;   /* Gris neutro */
-            --color-white: #ffffff;     /* Blanco */
-            --color-dark: #2c3e50;      /* Texto contrastante */
-            --color-primary-dark: #5e77a3;
-        }
-
-        /* Reset y configuración base */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--color-bg);
-            color: var(--color-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Utilidades Flat Design */
-        .flat-box {
-            background-color: var(--color-white);
-            border: 2px solid #e0dad3;
-            border-bottom: 5px solid var(--color-secondary);
-            padding: 2.5rem;
-            margin-bottom: 2.5rem;
-            transition: transform 0.25s ease, border-bottom-color 0.25s ease;
-        }
-
-        .flat-box:hover {
-            transform: translateY(-4px);
-            border-bottom-color: var(--color-primary);
-        }
-
-        .section-title {
-            color: var(--color-primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 1.75rem;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            flex-grow: 1;
-            height: 3px;
-            background-color: var(--color-bg);
-        }
-
-        /* Header y Navegación */
-        header {
-            background-color: var(--color-white);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 3px solid var(--color-primary);
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .nav-logo {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: var(--color-primary);
-            text-decoration: none;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .nav-logo span {
-            background-color: var(--color-primary);
-            color: var(--color-white);
-            padding: 0.1rem 0.5rem;
-            font-size: 1.4rem;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 0.5rem;
-        }
-
-        .nav-link {
-            color: var(--color-dark);
-            text-decoration: none;
-            font-weight: 600;
-            padding: 0.6rem 1rem;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 0.5px;
-            display: block;
-        }
-
-        .nav-link:hover, 
-        .nav-link.active {
-            color: var(--color-white);
-            background-color: var(--color-primary);
-        }
-
-        /* Botón Hamburguesa */
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            padding: 0.5rem;
-        }
-
-        .bar {
-            display: block;
-            width: 26px;
-            height: 3px;
-            margin: 5px auto;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            background-color: var(--color-primary);
-        }
-
-        /* Estructura principal */
-        main {
-            max-width: 1100px;
-            margin: 110px auto 3rem auto;
-            padding: 0 1.5rem;
-        }
-
-        /* Hero / Cabecera interactiva */
-        .hero {
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-            background-color: var(--color-primary);
-            color: var(--color-white);
-            padding: 3.5rem;
-            margin-bottom: 2.5rem;
-            position: relative;
-            overflow: hidden;
-            border-bottom: 6px solid var(--color-primary-dark);
-        }
-
-        .hero-img-container {
-            width: 190px;
-            height: 190px;
-            background-color: var(--color-bg);
-            border: 5px solid var(--color-white);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--color-primary);
-            font-weight: 700;
-            flex-shrink: 0;
-            font-size: 1rem;
-            box-shadow: 0 0 0 4px var(--color-primary-dark);
-        }
-
-        .hero-content h1 {
-            font-size: 2.6rem;
-            line-height: 1.15;
-            margin-bottom: 0.5rem;
-            font-weight: 800;
-        }
-
-        .hero-subtitle-wrapper {
-            font-size: 1.25rem;
-            font-weight: 400;
-            min-height: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--color-bg);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .typed-cursor {
-            display: inline-block;
-            width: 8px;
-            height: 1.2rem;
-            background-color: var(--color-white);
-            animation: blink 0.8s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .contact-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-
-        .pill {
-            background-color: var(--color-white);
-            color: var(--color-primary);
-            padding: 0.6rem 1.2rem;
-            font-size: 0.88rem;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: all 0.2s ease;
-        }
-
-        .pill:hover {
-            background-color: var(--color-bg);
-            color: var(--color-dark);
-            transform: translateY(-2px);
-        }
-
-        /* Toast para notificación al copiar */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: var(--color-dark);
-            color: var(--color-white);
-            padding: 0.8rem 1.5rem;
-            border-left: 4px solid var(--color-primary);
-            font-size: 0.9rem;
-            font-weight: 600;
-            z-index: 2000;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Layout Grids */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        /* Timeline elegante (Flat) */
-        .timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 1.8rem;
-        }
-
-        .timeline-item {
-            background-color: var(--color-bg);
-            padding: 1.5rem;
-            border-left: 5px solid var(--color-primary);
-            transition: transform 0.2s ease;
-        }
-
-        .timeline-item:hover {
-            transform: translateX(5px);
-            background-color: #e5e0db;
-        }
-
-        .timeline-date {
-            display: inline-block;
-            background-color: var(--color-primary);
-            color: var(--color-white);
-            font-weight: 700;
-            font-size: 0.75rem;
-            padding: 0.2rem 0.6rem;
-            margin-bottom: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .timeline-title {
-            font-size: 1.15rem;
-            color: var(--color-dark);
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-        }
-
-        .timeline-sub {
-            color: var(--color-primary);
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Formación Complementaria Cards */
-        .cert-card {
-            background-color: var(--color-bg);
-            padding: 1.4rem;
-            border-top: 4px solid var(--color-secondary);
-            margin-bottom: 1.2rem;
-            transition: all 0.25s ease;
-        }
-
-        .cert-card:hover {
-            border-top-color: var(--color-primary);
-            background-color: #e5e0db;
-        }
-
-        .cert-card h4 {
-            color: var(--color-dark);
-            font-size: 1.05rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .cert-card .institution {
-            color: var(--color-primary);
-            font-weight: 700;
-            font-size: 0.88rem;
-            margin-bottom: 0.4rem;
-        }
-
-        /* Habilidades con Barritas de progreso integradas */
-        .skill-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .skill-item {
-            margin-bottom: 1rem;
-        }
-
-        .skill-info {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .progress-bar-bg {
-            height: 8px;
-            background-color: var(--color-bg);
-            overflow: hidden;
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            background-color: var(--color-primary);
-            width: 0%;
-            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        ul.skills-tags {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-
-        ul.skills-tags li {
-            background-color: var(--color-bg);
-            color: var(--color-dark);
-            padding: 0.5rem 1rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            border-left: 3px solid var(--color-secondary);
-            transition: all 0.2s ease;
-        }
-
-        ul.skills-tags li:hover {
-            border-left-color: var(--color-primary);
-            background-color: var(--color-primary);
-            color: var(--color-white);
-        }
-
-        /* Botón subir arriba */
-        .back-to-top {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background-color: var(--color-primary);
-            color: var(--color-white);
-            width: 45px;
-            height: 45px;
-            border: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2rem;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 999;
-        }
-
-        .back-to-top.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .back-to-top:hover {
-            background-color: var(--color-dark);
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--color-dark);
-            color: var(--color-white);
-            text-align: center;
-            padding: 2.5rem 1rem;
-            margin-top: 4rem;
-            border-top: 5px solid var(--color-primary);
-        }
-
-        /* Responsividad */
-        @media (max-width: 850px) {
-            .grid-2 {
-                grid-template-columns: 1fr;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORI BLOSS — Joyería & Accesorios | Arequipa, Perú</title>
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cori: {
+              blue: '#7690bc',
+              blueDark: '#5f79a6',
+              cream: '#ece8e4',
+              creamLight: '#f6f4f1',
+              ink: '#2b3340',
+              muted: '#5e6878',
+              white: '#ffffff'
             }
-
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 2.5rem 1.5rem;
-            }
-
-            .hero-subtitle-wrapper {
-                justify-content: center;
-            }
-
-            .contact-pills {
-                justify-content: center;
-            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
         }
+      }
+    }
+  </script>
 
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 0.8rem 1.2rem;
-            }
+  <style>
+    /* Base editorial styling & smooth animations */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2b3340;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-            .hamburger {
-                display: block;
-                z-index: 1001;
-            }
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
 
-            .hamburger.active .bar:nth-child(2) {
-                opacity: 0;
-            }
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-            .hamburger.active .bar:nth-child(1) {
-                transform: translateY(8px) rotate(45deg);
-            }
+    /* Subtle image zoom on product cards */
+    .editorial-img-wrap {
+      overflow: hidden;
+    }
+    .editorial-img-wrap img {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .editorial-img-wrap:hover img {
+      transform: scale(1.045);
+    }
 
-            .hamburger.active .bar:nth-child(3) {
-                transform: translateY(-8px) rotate(-45deg);
-            }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f6f4f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c8cfd9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7690bc;
+    }
 
-            .nav-menu {
-                position: fixed;
-                left: -100%;
-                top: 0;
-                flex-direction: column;
-                background-color: var(--color-white);
-                width: 100%;
-                height: 100vh;
-                text-align: center;
-                transition: 0.35s ease-in-out;
-                justify-content: center;
-                align-items: center;
-                gap: 1rem;
-                box-shadow: 10px 0 30px rgba(0,0,0,0.1);
-            }
+    /* Drawer & Modal transitions */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-            .nav-link {
-                font-size: 1.3rem;
-                padding: 0.8rem 2rem;
-            }
-
-            .nav-menu.active {
-                left: 0;
-            }
-        }
-    </style>
+    /* Elegant underline hover */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 1px;
+      background-color: #7690bc;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-white text-cori-ink selection:bg-cori-blue/20 selection:text-cori-ink">
 
-    <!-- Navegación -->
-    <header>
-        <nav class="navbar">
-            <a href="#" class="nav-logo">
-                <span>C</span> Corayma
-            </a>
-            <ul class="nav-menu">
-                <li><a href="#perfil" class="nav-link">Perfil</a></li>
-                <li><a href="#educacion" class="nav-link">Educación</a></li>
-                <li><a href="#formacion" class="nav-link">Cursos</a></li>
-                <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
-                <li><a href="#experiencia" class="nav-link">Experiencia</a></li>
-            </ul>
-            <button class="hamburger" aria-label="Abrir menú de navegación">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Presentación / Hero -->
-        <section class="hero flat-box">
-            <div class="hero-img-container">
-                <span>[ Foto Corayma ]</span>
-            </div>
-            <div class="hero-content">
-                <h1>Corayma Yanira<br>Tito Cruz</h1>
-                <div class="hero-subtitle-wrapper">
-                    <span id="typed-text"></span>
-                    <span class="typed-cursor"></span>
-                </div>
-                <div class="contact-pills">
-                    <button class="pill" onclick="copyToClipboard('950344084', 'Teléfono copiado al portapapeles')">
-                        📞 950-344-084
-                    </button>
-                    <button class="pill" onclick="copyToClipboard('yaniradal8@gmail.com', 'Correo copiado al portapapeles')">
-                        ✉️ yaniradal8@gmail.com
-                    </button>
-                    <span class="pill" style="cursor: default;">
-                        📍 Cerro Colorado, Arequipa
-                    </span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Perfil -->
-        <section id="perfil" class="flat-box">
-            <h2 class="section-title">Perfil Profesional</h2>
-            <p style="font-size: 1.05rem; margin-bottom: 1rem;">
-                Comunicadora en formación, proactiva, responsable y con gran capacidad de aprendizaje rápido. Me destaco por mi actitud positiva, habilidades comunicativas y facilidad para brindar atención al cliente. Cuento con una alta adaptabilidad a entornos dinámicos y gran disposición para trabajar en equipo de manera efectiva.
-            </p>
-            <p style="font-size: 1.05rem;">
-                Mantengo un enfoque orientado a la resolución de problemas y la asunción de nuevos retos. Participo activamente en actividades académicas y proyectos de comunicación que fortalecen mi desarrollo en estrategias comunicativas organizacionales y de relaciones públicas.
-            </p>
-        </section>
-
-        <!-- Sección Grid: Educación & Formación Complementaria -->
-        <div class="grid-2">
-            <!-- Educación -->
-            <section id="educacion" class="flat-box">
-                <h2 class="section-title">Educación</h2>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <span class="timeline-date">2023 - Presente</span>
-                        <h3 class="timeline-title">Universidad Nacional de San Agustín</h3>
-                        <div class="timeline-sub">Ciencias de la Comunicación</div>
-                        <p>Especialidad en Relaciones Públicas.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Formación Complementaria -->
-            <section id="formacion" class="flat-box">
-                <h2 class="section-title">Formación Complementaria</h2>
-                
-                <div class="cert-card">
-                    <span class="timeline-date">May 2025</span>
-                    <h4>Seminario Internacional "Innovación y Comunicación"</h4>
-                    <div class="institution">Escuela Profesional de Ciencias de la Comunicación - UNSA</div>
-                    <p style="font-size: 0.88rem;">Investigación Cualitativa y Tendencias Emergentes en Inteligencia Artificial (IA).</p>
-                </div>
-
-                <div class="cert-card">
-                    <h4>Certificado en Creación de Video</h4>
-                    <div class="institution">Entre Líneas</div>
-                    <p style="font-size: 0.88rem;">Fundamentos de producción audiovisual y creación de contenido digital.</p>
-                </div>
-
-                <div class="cert-card">
-                    <h4>Certificado en Seguridad Vial</h4>
-                    <div class="institution">SUTRAN</div>
-                    <p style="font-size: 0.88rem;">Prevención de siniestros viales e importancia de la cultura vial.</p>
-                </div>
-            </section>
+  <!-- =====================================================================
+       HEADER / BARRA DE NAVEGACIÓN STICKY
+  ====================================================================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-cori-cream">
+    <!-- Barra superior de anuncios en color principal #7690bc -->
+    <div class="bg-cori-blue text-white text-[11px] tracking-[0.18em] uppercase py-2 px-4 text-center">
+      Envíos a todo el Perú • Recojo coordinado sin costo en Arequipa
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center lg:hidden">
+          <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="p-2 -ml-2 text-cori-ink hover:text-cori-blue transition-colors rounded-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
         </div>
 
-        <!-- Habilidades -->
-        <section id="habilidades" class="flat-box">
-            <h2 class="section-title">Habilidades</h2>
-            
-            <div class="grid-2">
-                <div>
-                    <h3 style="color: var(--color-primary); margin-bottom: 1.2rem; font-size: 1.1rem; text-transform: uppercase;">
-                        Técnicas
-                    </h3>
-                    <div class="skill-group">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Inglés (Nivel A2)</span>
-                                <span>Básico</span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" data-progress="45%"></div>
-                            </div>
-                        </div>
+        <!-- Logo -->
+        <button onclick="navigateTo('home')" class="text-left focus:outline-none group">
+          <span class="font-serif text-2xl sm:text-3xl tracking-[0.22em] font-medium text-cori-ink group-hover:text-cori-blue transition-colors">
+            CORI BLOSS
+          </span>
+        </button>
 
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Atención al Cliente (Presencial / Digital)</span>
-                                <span>Avanzado</span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" data-progress="90%"></div>
-                            </div>
-                        </div>
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-[0.16em] font-medium text-cori-muted">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link py-1 hover:text-cori-ink transition-colors">Inicio</button>
+          <button onclick="navigateTo('products')" data-nav="products" class="nav-link py-1 hover:text-cori-ink transition-colors">Productos</button>
+          <button onclick="navigateTo('collections')" data-nav="collections" class="nav-link py-1 hover:text-cori-ink transition-colors">Colecciones</button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link py-1 hover:text-cori-ink transition-colors">Nosotros</button>
+          <button onclick="navigateTo('blog')" data-nav="blog" class="nav-link py-1 hover:text-cori-ink transition-colors">Blog</button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link py-1 hover:text-cori-ink transition-colors">Contacto</button>
+        </nav>
 
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Creación de Contenido Audiovisual</span>
-                                <span>Intermedio</span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" data-progress="70%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!-- Right Action Icons -->
+        <div class="flex items-center space-x-1 sm:space-x-3">
+          <!-- Search -->
+          <button onclick="openSearchModal()" aria-label="Buscar joyas" class="p-2 text-cori-ink hover:text-cori-blue transition-colors rounded-full">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </button>
 
-                <div>
-                    <h3 style="color: var(--color-primary); margin-bottom: 1.2rem; font-size: 1.1rem; text-transform: uppercase;">
-                        Blandas y Personales
-                    </h3>
-                    <ul class="skills-tags">
-                        <li>Escucha Activa & Empatía</li>
-                        <li>Resolución de Conflictos</li>
-                        <li>Gestión del Tiempo</li>
-                        <li>Trabajo en Equipo</li>
-                        <li>Comunicación Asertiva</li>
-                        <li>Adaptabilidad</li>
-                        <li>Proactividad</li>
-                    </ul>
-                </div>
+          <!-- Favorites -->
+          <button onclick="openAccountModal('favorites')" aria-label="Favoritos" class="relative p-2 text-cori-ink hover:text-cori-blue transition-colors rounded-full">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+            <span id="fav-count-badge" class="hidden absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 text-[10px] font-semibold bg-cori-blue text-white rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <!-- User Account -->
+          <button onclick="openAccountModal('profile')" aria-label="Mi cuenta" class="p-2 text-cori-ink hover:text-cori-blue transition-colors rounded-full">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </button>
+
+          <!-- Cart -->
+          <button onclick="openCartDrawer()" aria-label="Carrito de compras" class="relative p-2 text-cori-ink hover:text-cori-blue transition-colors rounded-full">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+            <span id="cart-count-badge" class="hidden absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 text-[10px] font-semibold bg-cori-blue text-white rounded-full flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-cori-cream px-6 py-6 space-y-4 shadow-lg">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm uppercase tracking-[0.15em] text-cori-ink hover:text-cori-blue">Inicio</button>
+      <button onclick="navigateTo('products'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm uppercase tracking-[0.15em] text-cori-ink hover:text-cori-blue">Productos</button>
+      <button onclick="navigateTo('collections'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm uppercase tracking-[0.15em] text-cori-ink hover:text-cori-blue">Colecciones</button>
+      <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm uppercase tracking-[0.15em] text-cori-ink hover:text-cori-blue">Nosotros</button>
+      <button onclick="navigateTo('blog'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm uppercase tracking-[0.15em] text-cori-ink hover:text-cori-blue">Blog</button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left py-2 text-sm uppercase tracking-[0.15em] text-cori-ink hover:text-cori-blue">Contacto</button>
+      <div class="pt-4 border-t border-cori-cream">
+        <button onclick="openColorimetryModal(); toggleMobileMenu()" class="w-full py-3 px-4 bg-cori-cream text-cori-ink text-xs uppercase tracking-[0.16em] rounded-lg hover:bg-cori-blue hover:text-white transition-colors">
+          Descubre tu colorimetría
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN SPA CONTENT CONTAINER
+  ====================================================================== -->
+  <main id="app-view" class="pt-28 min-h-screen"></main>
+
+  <!-- =====================================================================
+       FOOTER / PIE DE PÁGINA
+  ====================================================================== -->
+  <footer class="bg-cori-blue text-white mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <button onclick="navigateTo('home')" class="font-serif text-3xl tracking-[0.2em] text-white">CORI BLOSS</button>
+          <p class="text-sm text-white/85 leading-relaxed">
+            Joyería y accesorios femeninos seleccionados con delicadeza en Arequipa, Perú. Pequeños detalles diseñados para acompañar tus grandes momentos.
+          </p>
+          <div class="flex items-center space-x-4 pt-2 text-white/90">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">IG</a>
+            <span class="text-white/40">•</span>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">TT</a>
+            <span class="text-white/40">•</span>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">FB</a>
+            <span class="text-white/40">•</span>
+            <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest" class="hover:text-cori-cream transition-colors text-xs uppercase tracking-widest">PI</a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+          <h4 class="font-sans text-xs uppercase tracking-[0.18em] font-semibold text-white mb-5">Explorar</h4>
+          <ul class="space-y-3 text-sm text-white/85">
+            <li><button onclick="navigateTo('home')" class="hover:text-cori-cream transition-colors">Inicio</button></li>
+            <li><button onclick="navigateTo('products')" class="hover:text-cori-cream transition-colors">Catálogo de Productos</button></li>
+            <li><button onclick="navigateTo('collections')" class="hover:text-cori-cream transition-colors">Colecciones</button></li>
+            <li><button onclick="openColorimetryModal()" class="hover:text-cori-cream transition-colors">Test de Colorimetría</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-cori-cream transition-colors">Nosotros</button></li>
+            <li><button onclick="navigateTo('blog')" class="hover:text-cori-cream transition-colors">Blog Editorial</button></li>
+          </ul>
+        </div>
+
+        <!-- Policies -->
+        <div>
+          <h4 class="font-sans text-xs uppercase tracking-[0.18em] font-semibold text-white mb-5">Políticas y Ayuda</h4>
+          <ul class="space-y-3 text-sm text-white/85">
+            <li><button onclick="openPolicyModal('compra')" class="hover:text-cori-cream transition-colors">Política de Compra</button></li>
+            <li><button onclick="openPolicyModal('cambios')" class="hover:text-cori-cream transition-colors">Cambios y Devoluciones</button></li>
+            <li><button onclick="openPolicyModal('privacidad')" class="hover:text-cori-cream transition-colors">Política de Privacidad</button></li>
+            <li><button onclick="openPolicyModal('envios')" class="hover:text-cori-cream transition-colors">Envíos y Entregas</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-cori-cream transition-colors">Contacto y WhatsApp</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Payments -->
+        <div class="space-y-4">
+          <h4 class="font-sans text-xs uppercase tracking-[0.18em] font-semibold text-white mb-5">Contacto & Envíos</h4>
+          <p class="text-sm text-white/85">Arequipa, Perú<br/>Envíos a todo el Perú y recojo coordinado en Arequipa.</p>
+          <p class="text-sm text-white/85">hola@coribloss.pe</p>
+          <div class="pt-2">
+            <p class="text-[11px] uppercase tracking-[0.15em] text-white/75 mb-2">Medios de pago aceptados</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 bg-white/15 border border-white/25 rounded text-[11px] text-white">Yape</span>
+              <span class="px-2.5 py-1 bg-white/15 border border-white/25 rounded text-[11px] text-white">Plin</span>
+              <span class="px-2.5 py-1 bg-white/15 border border-white/25 rounded text-[11px] text-white">Transferencia</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
+        <p>© 2026 CORI BLOSS — Arequipa, Perú. Todos los derechos reservados.</p>
+        <p class="text-[11px]">Tienda virtual demostrativa • Experiencia e-commerce interactiva</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SLIDE-OVER CART DRAWER (CARRITO PERSISTENTE)
+  ====================================================================== -->
+  <div id="cart-drawer-container" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCartDrawer()" class="drawer-backdrop fixed inset-0 bg-cori-ink/40 backdrop-blur-[2px]"></div>
+    <aside id="cart-drawer-panel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col translate-x-full">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-cori-cream flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl text-cori-ink">Tu Carrito</h3>
+          <p id="cart-drawer-subtitle" class="text-xs text-cori-muted">0 artículos seleccionados</p>
+        </div>
+        <button onclick="closeCartDrawer()" aria-label="Cerrar carrito" class="p-2 text-cori-muted hover:text-cori-ink rounded-full">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Items -->
+      <div id="cart-drawer-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-5"></div>
+
+      <!-- Kit Care & Shine Upsell inside Cart -->
+      <div id="cart-upsell-box" class="hidden mx-6 mb-4 p-4 bg-cori-creamLight rounded-xl border border-cori-cream">
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=160&q=80" onerror="this.src='https://placehold.co/160x160/ece8e4/1e232a?text=Kit'" alt="Kit Care & Shine" class="w-14 h-14 object-cover rounded-lg">
+          <div class="flex-1 min-w-0">
+            <p class="text-[10px] uppercase tracking-[0.15em] text-cori-blue font-semibold">Complemento ideal</p>
+            <p class="text-sm font-medium text-cori-ink truncate">Kit Care & Shine</p>
+            <p class="text-xs text-cori-muted">Organizador + limpiador + paño • S/30</p>
+          </div>
+          <button onclick="addToCart('kit-care-shine', 1, 'Estándar')" class="px-3 py-1.5 bg-cori-blue text-white text-xs rounded-lg hover:bg-cori-blueDark transition-colors whitespace-nowrap">
+            + Añadir
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="cart-drawer-footer" class="px-6 py-5 border-t border-cori-cream bg-white space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-cori-muted">
+            <span>Subtotal</span>
+            <span id="cart-drawer-subtotal">S/0.00</span>
+          </div>
+          <div class="flex justify-between text-base font-medium text-cori-ink pt-1">
+            <span>Total estimado</span>
+            <span id="cart-drawer-total">S/0.00</span>
+          </div>
+          <p class="text-[11px] text-cori-muted">El costo de envío se calcula en el proceso de compra.</p>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          <button onclick="proceedToCheckout()" class="w-full py-3.5 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blueDark transition-colors">
+            Ir al proceso de pago
+          </button>
+          <button onclick="closeCartDrawer()" class="w-full py-2.5 text-xs uppercase tracking-[0.16em] text-cori-muted hover:text-cori-ink transition-colors">
+            Continuar comprando
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       LIVE SEARCH OVERLAY MODAL
+  ====================================================================== -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeSearchModal()" class="fixed inset-0 bg-cori-ink/40 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-2xl mx-auto mt-20 px-4">
+      <div class="bg-white rounded-2xl shadow-2xl border border-cori-cream overflow-hidden">
+        <div class="flex items-center px-5 py-4 border-b border-cori-cream">
+          <svg class="w-5 h-5 text-cori-muted mr-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input id="live-search-input" type="text" oninput="handleLiveSearch(this.value)" placeholder="Buscar aretes, collares, Set Shine Premium..." class="w-full text-sm text-cori-ink placeholder-cori-muted/70 focus:outline-none">
+          <button onclick="closeSearchModal()" class="p-1.5 text-cori-muted hover:text-cori-ink">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="live-search-results" class="max-h-96 overflow-y-auto p-4 divide-y divide-cori-cream/60"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INTERACTIVE COLORIMETRY TEST MODAL
+  ====================================================================== -->
+  <div id="colorimetry-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeColorimetryModal()" class="fixed inset-0 bg-cori-ink/50 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-cori-cream overflow-hidden">
+        <div class="px-6 py-5 bg-cori-cream/60 border-b border-cori-cream flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-cori-blue font-semibold">Experiencia Cori Bloss</p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-cori-ink">Test de Colorimetría</h3>
+          </div>
+          <button onclick="closeColorimetryModal()" class="p-2 text-cori-muted hover:text-cori-ink rounded-full">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="colorimetry-content" class="p-6 sm:p-8"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       USER ACCOUNT / FAVORITES / DEMO ORDERS MODAL
+  ====================================================================== -->
+  <div id="account-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeAccountModal()" class="fixed inset-0 bg-cori-ink/50 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-cori-cream overflow-hidden">
+        <div class="px-6 py-5 bg-cori-cream/60 border-b border-cori-cream flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-cori-blue font-semibold">Espacio Personal (Demo)</p>
+            <h3 class="font-serif text-2xl text-cori-ink">Mi Cuenta Cori Bloss</h3>
+          </div>
+          <button onclick="closeAccountModal()" class="p-2 text-cori-muted hover:text-cori-ink rounded-full">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <!-- Tabs -->
+        <div class="flex border-b border-cori-cream px-6 space-x-6 text-xs uppercase tracking-[0.15em]">
+          <button onclick="switchAccountTab('profile')" id="acc-tab-profile" class="py-3.5 border-b-2 border-cori-blue text-cori-ink font-medium">Perfil</button>
+          <button onclick="switchAccountTab('favorites')" id="acc-tab-favorites" class="py-3.5 border-b-2 border-transparent text-cori-muted hover:text-cori-ink">Favoritos</button>
+          <button onclick="switchAccountTab('orders')" id="acc-tab-orders" class="py-3.5 border-b-2 border-transparent text-cori-muted hover:text-cori-ink">Pedidos Demo</button>
+        </div>
+        <div id="account-modal-body" class="p-6 max-h-[65vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       POLICY INFO MODAL
+  ====================================================================== -->
+  <div id="policy-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closePolicyModal()" class="fixed inset-0 bg-cori-ink/50 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-cori-cream overflow-hidden">
+        <div class="px-6 py-5 bg-cori-cream/60 border-b border-cori-cream flex items-center justify-between">
+          <h3 id="policy-modal-title" class="font-serif text-2xl text-cori-ink">Política</h3>
+          <button onclick="closePolicyModal()" class="p-2 text-cori-muted hover:text-cori-ink rounded-full">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="policy-modal-body" class="p-6 text-sm text-cori-muted leading-relaxed space-y-4 max-h-[70vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION CONTAINER
+  ====================================================================== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2.5 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       JAVASCRIPT APPLICATION LOGIC
+  ====================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. MODULAR DATA CATALOG (Fácil de ampliar sin modificar la estructura)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 'aretes-gold-blossom',
+        name: 'Aretes Gold Blossom',
+        price: 39,
+        category: 'Aretes',
+        collection: 'esencia-dorada',
+        featured: true,
+        isNew: false,
+        inStock: true,
+        finishes: ['Dorado'],
+        colorimetry: ['calida', 'neutra'],
+        materials: 'Acero inoxidable hipoalergénico con baño de oro 18k resistente al uso diario.',
+        shortDesc: 'Aretes delicados de silueta floral orgánica que iluminan el rostro con sutileza.',
+        description: 'Los Aretes Gold Blossom son el sello clásico de Cori Bloss. Su diseño ligero con curvas suaves refleja la luz de manera natural, convirtiéndolos en el aliado perfecto tanto para tu rutina diaria como para celebraciones especiales.',
+        images: [
+          'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'set-shine-premium',
+        name: 'Set Shine Premium',
+        price: 100,
+        category: 'Sets de joyería',
+        collection: 'regalos-shine',
+        featured: true,
+        isNew: true,
+        inStock: true,
+        finishes: ['Dorado'],
+        colorimetry: ['calida', 'neutra'],
+        materials: 'Acero inoxidable bañado en oro 18k + presentación de lujo Cori Bloss.',
+        shortDesc: 'Incluye Aretes Gold Blossom, pulsera, collar, caja premium, bolsa exclusiva y tarjeta personalizada.',
+        description: 'Nuestra experiencia de regalo más completa. El Set Shine Premium reúne los icónicos Aretes Gold Blossom junto a una pulsera y collar en armonía dorada. Se entrega en nuestra caja rígida premium, bolsa exclusiva de la marca y tarjeta personalizada lista para sorprender.',
+        images: [
+          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'kit-care-shine',
+        name: 'Kit Care & Shine',
+        price: 30,
+        category: 'Complementos',
+        collection: 'cuidado-brillo',
+        featured: false,
+        isNew: true,
+        inStock: true,
+        finishes: ['Estándar'],
+        colorimetry: ['calida', 'fria', 'neutra'],
+        materials: 'Organizador acolchado, paño de microfibra ultrafina, solución limpiadora suave y bolsa de viaje.',
+        shortDesc: 'Organizador, paño de microfibra, limpiador para acero inoxidable y bolsa de viaje premium.',
+        description: 'Prolonga el brillo original de tus piezas favoritas. El Kit Care & Shine ha sido diseñado como el complemento ideal para cuidar, limpiar y transportar tus joyas de acero inoxidable de forma segura en cada viaje o en tu tocador.',
+        images: [
+          'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'collar-luz-serena',
+        name: 'Collar Luz Serena',
+        price: 58,
+        category: 'Collares',
+        collection: 'esencia-dorada',
+        featured: true,
+        isNew: true,
+        inStock: true,
+        finishes: ['Dorado', 'Plateado'],
+        colorimetry: ['calida', 'fria', 'neutra'],
+        materials: 'Acero inoxidable 316L hipoalergénico con dije minimalista y cadena ajustable (40 + 5 cm).',
+        shortDesc: 'Cadena fina con destello sutil pensada para usar sola o en layering.',
+        description: 'Un collar atemporal de líneas limpias que descansa suavemente sobre la clavícula. Su cadena regulable permite combinarlo fácilmente con otros collares de distintas alturas para lograr un estilo editorial sin esfuerzo.',
+        images: [
+          'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'pulsera-brisa-fina',
+        name: 'Pulsera Brisa Fina',
+        price: 45,
+        category: 'Pulseras',
+        collection: 'minimalismo-diario',
+        featured: true,
+        isNew: false,
+        inStock: true,
+        finishes: ['Dorado', 'Oro Rosa'],
+        colorimetry: ['calida', 'neutra'],
+        materials: 'Acero inoxidable con baño PVD de larga duración y broche tipo langosta.',
+        shortDesc: 'Eslabones delicados que acompañan el movimiento natural de tu muñeca.',
+        description: 'Diseñada para quienes aman los detalles discretos. La Pulsera Brisa Fina aporta un brillo cálido y elegante que se adapta tanto a un look de oficina como a una cena especial.',
+        images: [
+          'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'aretes-perla-alba',
+        name: 'Aretes Perla Alba',
+        price: 44,
+        category: 'Aretes',
+        collection: 'minimalismo-diario',
+        featured: false,
+        isNew: true,
+        inStock: true,
+        finishes: ['Dorado', 'Plateado'],
+        colorimetry: ['fria', 'neutra', 'calida'],
+        materials: 'Acero inoxidable hipoalergénico con perla cultivada de agua dulce de forma orgánica.',
+        shortDesc: 'La reinterpretación moderna de la perla clásica con caída delicada.',
+        description: 'Cada perla posee un matiz único que aporta luminosidad inmediata. Los Aretes Perla Alba equilibran romanticismo y modernidad minimalista.',
+        images: [
+          'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'collar-luna-plata',
+        name: 'Collar Luna de Plata',
+        price: 54,
+        category: 'Collares',
+        collection: 'minimalismo-diario',
+        featured: false,
+        isNew: false,
+        inStock: true,
+        finishes: ['Plateado'],
+        colorimetry: ['fria', 'neutra'],
+        materials: 'Acero inoxidable 316L acabado espejo plateado de alta resistencia.',
+        shortDesc: 'Brillo frío y sofisticado ideal para subtonos fríos y looks monocromáticos.',
+        description: 'Pensado especialmente para armonizar con paletas de colorimetría fría y neutra. Su acabado plateado espejo resalta la frescura natural de la piel.',
+        images: [
+          'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'pulsera-aura-plata',
+        name: 'Pulsera Aura Plateada',
+        price: 42,
+        category: 'Pulseras',
+        collection: 'minimalismo-diario',
+        featured: false,
+        isNew: true,
+        inStock: true,
+        finishes: ['Plateado'],
+        colorimetry: ['fria', 'neutra'],
+        materials: 'Acero inoxidable pulido acabado plata brillante, resistente al agua.',
+        shortDesc: 'Pulsera rígida abierta de perfil ultrafino y estética contemporánea.',
+        description: 'Una pieza escultórica pero sutil que estiliza la muñeca. Perfecta para combinar con relojes minimalistas o llevar sola como protagonista.',
+        images: [
+          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'aretes-argolla-escultura',
+        name: 'Argollas Escultura',
+        price: 48,
+        category: 'Aretes',
+        collection: 'esencia-dorada',
+        featured: true,
+        isNew: false,
+        inStock: true,
+        finishes: ['Dorado', 'Plateado'],
+        colorimetry: ['calida', 'fria', 'neutra'],
+        materials: 'Acero inoxidable hueco ultraligero con cierre click seguro.',
+        shortDesc: 'Argollas de volumen suave inspiradas en la joyería editorial europea.',
+        description: 'Con un volumen favorecedor pero sorprendentemente ligeras, las Argollas Escultura elevan cualquier atuendo básico en segundos.',
+        images: [
+          'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'set-armonia-diaria',
+        name: 'Set Armonía Diaria',
+        price: 115,
+        category: 'Sets de joyería',
+        collection: 'regalos-shine',
+        featured: false,
+        isNew: true,
+        inStock: true,
+        finishes: ['Dorado', 'Plateado'],
+        colorimetry: ['calida', 'fria', 'neutra'],
+        materials: 'Acero inoxidable 316L. Incluye collar layering, argollas minimalistas y caja de regalo.',
+        shortDesc: 'Combinación curada para quienes buscan elegancia sin esfuerzo cada mañana.',
+        description: 'Un set pensado para simplificar tu ritual diario. Combina un collar de doble textura con argollas sutiles en el acabado que mejor armonice con tu colorimetría.',
+        images: [
+          'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85'
+        ]
+      },
+      {
+        id: 'collar-petalo-rosa',
+        name: 'Collar Pétalo Rosa',
+        price: 62,
+        category: 'Collares',
+        collection: 'esencia-dorada',
+        featured: false,
+        isNew: false,
+        inStock: true,
+        finishes: ['Oro Rosa', 'Dorado'],
+        colorimetry: ['neutra', 'calida'],
+        materials: 'Acero inoxidable con baño en oro rosa 18k y acabado satinado.',
+        shortDesc: 'Tonalidad cálida y romántica con un dije orgánico delicado.',
+        description: 'El Collar Pétalo Rosa aporta un matiz suave y femenino que favorece especialmente a pieles de subtono neutro y cálido.',
+        images: [
+          'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85'
+        ]
+      }
+    ];
+
+    const COLLECTIONS = [
+      {
+        id: 'esencia-dorada',
+        title: 'Esencia Dorada',
+        subtitle: 'Calidez y luminosidad atemporal',
+        description: 'Piezas bañadas en oro 18k de líneas orgánicas diseñadas para iluminar el rostro con naturalidad.',
+        image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'minimalismo-diario',
+        title: 'Minimalismo Diario',
+        subtitle: 'Sutileza para cada momento',
+        description: 'Joyas ligeras, versátiles y resistentes al ritmo diario, en acabados plateados y dorados.',
+        image: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'regalos-shine',
+        title: 'Regalos Shine',
+        subtitle: 'Detalles inolvidables',
+        description: 'Sets curados con presentación de lujo, caja rígida, bolsa exclusiva y tarjeta personalizada.',
+        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'cuidado-brillo',
+        title: 'Cuidado & Brillo',
+        subtitle: 'Rituales para preservar tus piezas',
+        description: 'Complementos diseñados para mantener tus accesorios impecables como el primer día.',
+        image: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1000&q=85'
+      }
+    ];
+
+    const BLOG_POSTS = [
+      {
+        id: 'colorimetria-joyas',
+        title: 'Cómo elegir tus joyas según tu colorimetría',
+        category: 'Colorimetría',
+        readTime: '4 min de lectura',
+        date: 'Marzo 2026',
+        image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85',
+        excerpt: 'Descubre cómo el subtono de tu piel transforma la manera en que el oro, la plata y el oro rosa iluminan tu rostro.',
+        content: [
+          'La colorimetría personal es una herramienta sencilla pero poderosa para potenciar tu belleza natural sin esfuerzo. Cuando el metal de tus aretes o collares armoniza con el subtono de tu piel, tu rostro luce más descansado, luminoso y equilibrado.',
+          'Para identificar tu subtono, observa las venas en la parte interna de tu muñeca bajo luz natural: si tienden al verde, tu subtono suele ser cálido; si se ven azuladas o violáceas, es frío; y si notas una mezcla de ambos, tienes un subtono neutro.',
+          'En Cori Bloss creemos que no existen reglas rígidas, sino guías que te ayudan a sentirte más segura. Puedes realizar nuestro Test de Colorimetría interactivo para recibir recomendaciones personalizadas de nuestro catálogo.'
+        ]
+      },
+      {
+        id: 'oro-o-plata',
+        title: 'Oro o plata: descubre cuál combina mejor contigo',
+        category: 'Estilo',
+        readTime: '3 min de lectura',
+        date: 'Febrero 2026',
+        image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85',
+        excerpt: 'Una guía práctica para elegir entre el brillo cálido del dorado, la frescura del plateado o la tendencia del mix de metales.',
+        content: [
+          'El dorado aporta calidez instantánea y resalta especialmente en pieles cálidas, bronceadas o con matices dorados. Combina de maravilla con tonos crema, beige, terracota y azul marino.',
+          'Por otro lado, el plateado ofrece una elegancia limpia y contemporánea que ilumina pieles de subtono frío y armoniza con blancos puros, grises, azules empolvados y negros profundos.',
+          '¿Y si te gustan ambos? Si tu subtono es neutro —o simplemente amas experimentar— el "mixed metals" está más vigente que nunca: combina una pulsera dorada fina con un collar plateado minimalista para un resultado editorial.'
+        ]
+      },
+      {
+        id: 'cuidar-acero-inoxidable',
+        title: 'Cómo cuidar tus joyas de acero inoxidable',
+        category: 'Cuidado',
+        readTime: '3 min de lectura',
+        date: 'Enero 2026',
+        image: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=900&q=85',
+        excerpt: 'Consejos simples para conservar el brillo espejo y el baño de oro de tus piezas favoritas durante mucho más tiempo.',
+        content: [
+          'El acero inoxidable 316L es uno de los materiales más apreciados en la joyería moderna por ser hipoalergénico y muy resistente. Sin embargo, algunos hábitos cotidianos ayudan a mantener su acabado impecable por años.',
+          'Evita aplicar perfumes, cremas o fijadores directamente sobre tus piezas; colócate tus joyas siempre como el último paso de tu arreglo personal.',
+          'Después de usarlas, pásales suavemente un paño de microfibra seco y guárdalas por separado en un organizador acolchado, como el incluido en nuestro Kit Care & Shine.'
+        ]
+      },
+      {
+        id: 'accesorios-cada-ocasion',
+        title: 'Accesorios ideales para cada ocasión',
+        category: 'Guía de Estilo',
+        readTime: '4 min de lectura',
+        date: 'Diciembre 2025',
+        image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85',
+        excerpt: 'Desde una mañana de oficina hasta una cena especial: cómo adaptar tus aretes, collares y pulseras con equilibrio.',
+        content: [
+          'Para el día a día o entornos laborales, apuesta por piezas ligeras y cómodas: unas argollas medianas o los Aretes Gold Blossom junto a una pulsera fina aportan pulcritud sin distraer.',
+          'Para eventos nocturnos o celebraciones, puedes elegir un punto focal —como un set coordinado o un collar con textura— y mantener el resto de los accesorios en sintonía.',
+          'Recuerda que la elegancia editorial nace de la proporción: dejar espacio visual permite que cada joya brille con personalidad propia.'
+        ]
+      },
+      {
+        id: 'combinar-aretes-collares-pulseras',
+        title: 'Cómo combinar aretes, collares y pulseras',
+        category: 'Tendencias',
+        readTime: '5 min de lectura',
+        date: 'Noviembre 2025',
+        image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85',
+        excerpt: 'Aprende el arte del equilibrio visual y el layering para crear combinaciones armónicas y modernas.',
+        content: [
+          'El secreto para combinar varias piezas sin recargar tu look está en jugar con las escalas. Si eliges aretes con presencia, acompáñalos con un collar muy fino o deja el cuello despejado y lleva el detalle a tus manos.',
+          'Para el layering de collares, procura mantener una diferencia de al menos 4 a 5 centímetros entre cada cadena, combinando una textura lisa con un dije delicado.',
+          'En las muñecas, alternar una pulsera rígida con una cadena fina crea un contraste sofisticado y muy femenino.'
+        ]
+      }
+    ];
+
+    const TESTIMONIALS = [
+      {
+        name: 'Valeria M.',
+        location: 'Arequipa',
+        rating: 5,
+        productId: 'aretes-gold-blossom',
+        productName: 'Aretes Gold Blossom',
+        photo: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85',
+        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80',
+        text: 'Los Aretes Gold Blossom son súper ligeros y tienen un brillo precioso. El empaque llegó impecable, se nota el cariño en cada detalle.'
+      },
+      {
+        name: 'Camila R.',
+        location: 'Arequipa',
+        rating: 5,
+        productId: 'set-shine-premium',
+        productName: 'Set Shine Premium',
+        photo: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
+        text: 'Compré el Set Shine Premium para el cumpleaños de mi hermana y quedó encantada. La caja y la tarjeta personalizada lo hicieron inolvidable.'
+      },
+      {
+        name: 'Lucía G.',
+        location: 'Lima',
+        rating: 5,
+        productId: 'collar-luz-serena',
+        productName: 'Collar Luz Serena',
+        photo: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=700&q=85',
+        avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=160&q=80',
+        text: 'Me encantó el test de colorimetría. Siempre dudaba entre dorado y plateado, y las recomendaciones me ayudaron muchísimo a elegir.'
+      }
+    ];
+
+    const POLICIES = {
+      compra: {
+        title: 'Política de Compra',
+        content: `
+          <p>En <strong>CORI BLOSS</strong> buscamos que tu experiencia de compra sea clara, segura y personalizada.</p>
+          <p>Todos los precios están expresados en Soles (S/). Una vez registrado tu pedido en nuestra tienda virtual, coordinaremos la confirmación del pago y el despacho a través de nuestros canales oficiales.</p>
+          <p><em>Nota:</em> En esta versión demostrativa no se realizan cobros reales ni se procesan tarjetas bancarias.</p>
+        `
+      },
+      cambios: {
+        title: 'Política de Cambios y Devoluciones',
+        content: `
+          <p>Por motivos de higiene y cuidado personal, los aretes no cuentan con cambio salvo por falla de fábrica verificada al momento de la entrega.</p>
+          <p>Para collares, pulseras y sets sin uso, puedes solicitar un cambio dentro de los <strong>7 días calendario</strong> posteriores a la recepción, conservando el empaque original intacto.</p>
+          <p>Si recibiste una pieza con algún inconveniente, escríbenos dentro de las primeras 48 horas para solucionarlo de inmediato.</p>
+        `
+      },
+      privacidad: {
+        title: 'Política de Privacidad',
+        content: `
+          <p>Respetamos tu privacidad. Los datos proporcionados en formularios de contacto, cuenta o proceso de compra se utilizan únicamente para gestionar tu solicitud o pedido.</p>
+          <p>En esta experiencia demostrativa, la información de tu carrito, favoritos y pedidos demo se almacena localmente en tu navegador (<code>localStorage</code>) y no se envía a servidores externos.</p>
+        `
+      },
+      envios: {
+        title: 'Información de Envíos y Entregas',
+        content: `
+          <p><strong>Arequipa Metropolitana:</strong> Envío a domicilio (S/10 referencial) en 24 a 48 horas hábiles, o recojo coordinado sin costo (S/0).</p>
+          <p><strong>Otros departamentos del Perú:</strong> Envío mediante courier confiable (S/18 referencial) en 2 a 5 días hábiles según destino.</p>
+          <p>Todas nuestras piezas viajan protegidas en su empaque Cori Bloss.</p>
+        `
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (localStorage)
+    // =========================================================================
+    const state = {
+      view: 'home',
+      selectedProductId: null,
+      selectedBlogId: null,
+      filters: {
+        category: 'Todos',
+        collection: 'Todas',
+        finish: 'Todos',
+        maxPrice: 150,
+        search: '',
+        sort: 'featured'
+      },
+      cart: JSON.parse(localStorage.getItem('cori_cart') || '[]'),
+      favorites: JSON.parse(localStorage.getItem('cori_favorites') || '[]'),
+      user: JSON.parse(localStorage.getItem('cori_user') || 'null'),
+      orders: JSON.parse(localStorage.getItem('cori_orders') || '[]'),
+      checkoutStep: 1,
+      checkoutData: {
+        fullName: '',
+        email: '',
+        phone: '',
+        department: 'Arequipa',
+        province: 'Arequipa',
+        district: 'Cayma',
+        address: '',
+        reference: '',
+        deliveryMethod: 'domicilio', // 'domicilio' | 'recojo'
+        paymentMethod: 'Yape'
+      },
+      lastOrder: null,
+      colorimetry: {
+        step: 0,
+        answers: []
+      }
+    };
+
+    function saveState() {
+      localStorage.setItem('cori_cart', JSON.stringify(state.cart));
+      localStorage.setItem('cori_favorites', JSON.stringify(state.favorites));
+      localStorage.setItem('cori_user', JSON.stringify(state.user));
+      localStorage.setItem('cori_orders', JSON.stringify(state.orders));
+      updateHeaderBadges();
+    }
+
+    function formatPrice(amount) {
+      return `S/${Number(amount).toFixed(2)}`;
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & SCROLL REVEAL
+    // =========================================================================
+    function navigateTo(view, param = null) {
+      state.view = view;
+      if (view === 'product-detail' && param) {
+        state.selectedProductId = param;
+      }
+      if (view === 'blog-detail' && param) {
+        state.selectedBlogId = param;
+      }
+      if (view === 'products' && param) {
+        if (param.category) state.filters.category = param.category;
+        if (param.collection) state.filters.collection = param.collection;
+        if (param.reset) {
+          state.filters = { category: 'Todos', collection: 'Todas', finish: 'Todos', maxPrice: 150, search: '', sort: 'featured' };
+        }
+      }
+      if (view === 'checkout') {
+        state.checkoutStep = 1;
+        if (state.user) {
+          state.checkoutData.fullName = state.checkoutData.fullName || state.user.name;
+          state.checkoutData.email = state.checkoutData.email || state.user.email;
+        }
+      }
+
+      renderCurrentView();
+      updateActiveNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateActiveNav() {
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const isActive = state.view === target ||
+          (target === 'products' && state.view === 'product-detail') ||
+          (target === 'blog' && state.view === 'blog-detail');
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('text-cori-ink', isActive);
+      });
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATIONS
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-red-800' : 'bg-cori-ink';
+      toast.className = `${bgClass} text-white px-5 py-3.5 rounded-xl shadow-xl text-xs tracking-wide flex items-center gap-3 pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-cori-blue flex-shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 5. CART & FAVORITES LOGIC
+    // =========================================================================
+    function addToCart(productId, qty = 1, finish = null) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const chosenFinish = finish || product.finishes[0] || 'Estándar';
+      const existing = state.cart.find(item => item.id === productId && item.finish === chosenFinish);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.images[0],
+          finish: chosenFinish,
+          qty: qty
+        });
+      }
+      saveState();
+      renderCartDrawer();
+      showToast(`"${product.name}" añadido a tu carrito`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveState();
+      renderCartDrawer();
+      if (state.view === 'checkout') renderCurrentView();
+    }
+
+    function removeFromCart(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      renderCartDrawer();
+      if (state.view === 'checkout') renderCurrentView();
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function toggleFavorite(productId, e = null) {
+      if (e) e.stopPropagation();
+      const idx = state.favorites.indexOf(productId);
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast(`"${product.name}" eliminado de favoritos`);
+      } else {
+        state.favorites.push(productId);
+        showToast(`"${product.name}" guardado en favoritos`);
+      }
+      saveState();
+      renderCurrentView();
+    }
+
+    function updateHeaderBadges() {
+      const totalItems = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      const cartBadge = document.getElementById('cart-count-badge');
+      cartBadge.textContent = totalItems;
+      cartBadge.classList.toggle('hidden', totalItems === 0);
+
+      const favBadge = document.getElementById('fav-count-badge');
+      favBadge.textContent = state.favorites.length;
+      favBadge.classList.toggle('hidden', state.favorites.length === 0);
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      const container = document.getElementById('cart-drawer-container');
+      const panel = document.getElementById('cart-drawer-panel');
+      container.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const container = document.getElementById('cart-drawer-container');
+      const panel = document.getElementById('cart-drawer-panel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => container.classList.add('hidden'), 320);
+    }
+
+    function renderCartDrawer() {
+      const itemsEl = document.getElementById('cart-drawer-items');
+      const subtitleEl = document.getElementById('cart-drawer-subtitle');
+      const subtotalEl = document.getElementById('cart-drawer-subtotal');
+      const totalEl = document.getElementById('cart-drawer-total');
+      const upsellEl = document.getElementById('cart-upsell-box');
+
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      subtitleEl.textContent = `${totalQty} ${totalQty === 1 ? 'artículo seleccionado' : 'artículos seleccionados'}`;
+
+      const subtotal = getCartSubtotal();
+      subtotalEl.textContent = formatPrice(subtotal);
+      totalEl.textContent = formatPrice(subtotal);
+
+      const hasKit = state.cart.some(i => i.id === 'kit-care-shine');
+      upsellEl.classList.toggle('hidden', state.cart.length === 0 || hasKit);
+
+      if (state.cart.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <div class="w-16 h-16 rounded-full bg-cori-cream/70 flex items-center justify-center text-cori-muted">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+              </svg>
+            </div>
+            <p class="font-serif text-2xl text-cori-ink">Tu carrito está vacío</p>
+            <p class="text-xs text-cori-muted max-w-xs">Explora nuestras piezas minimalistas y descubre tus próximos favoritos.</p>
+            <button onclick="closeCartDrawer(); navigateTo('products')" class="px-6 py-2.5 bg-cori-blue text-white text-xs uppercase tracking-[0.16em] rounded-lg hover:bg-cori-blueDark transition-colors">
+              Ver catálogo
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      itemsEl.innerHTML = state.cart.map((item, idx) => `
+        <div class="flex gap-4 pb-5 border-b border-cori-cream/70 last:border-0">
+          <img src="${item.image}" onerror="this.src='https://placehold.co/160x200/ece8e4/1e232a?text=Cori+Bloss'" alt="${item.name}" class="w-20 h-24 object-cover rounded-lg bg-cori-creamLight cursor-pointer" onclick="closeCartDrawer(); navigateTo('product-detail', '${item.id}')">
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-serif text-lg text-cori-ink leading-tight cursor-pointer hover:text-cori-blue" onclick="closeCartDrawer(); navigateTo('product-detail', '${item.id}')">${item.name}</h4>
+                <button onclick="removeFromCart(${idx})" aria-label="Eliminar" class="text-cori-muted hover:text-red-700 text-xs p-1">✕</button>
+              </div>
+              <p class="text-[11px] text-cori-muted mt-0.5">Acabado: ${item.finish}</p>
+              <p class="text-xs text-cori-muted mt-1">${formatPrice(item.price)} c/u</p>
+            </div>
+            <div class="flex items-center justify-between mt-3">
+              <div class="inline-flex items-center border border-cori-cream rounded-lg">
+                <button onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-1 text-xs text-cori-ink hover:bg-cori-creamLight">−</button>
+                <span class="px-3 py-1 text-xs font-medium">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-1 text-xs text-cori-ink hover:bg-cori-creamLight">+</button>
+              </div>
+              <span class="text-sm font-medium text-cori-ink">${formatPrice(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function proceedToCheckout() {
+      if (state.cart.length === 0) {
+        showToast('Agrega al menos un producto antes de continuar', 'error');
+        return;
+      }
+      closeCartDrawer();
+      navigateTo('checkout');
+    }
+
+    // =========================================================================
+    // 6. REUSABLE PRODUCT CARD COMPONENT
+    // =========================================================================
+    function renderProductCard(product) {
+      const isFav = state.favorites.includes(product.id);
+      return `
+        <article class="group flex flex-col reveal">
+          <div class="relative editorial-img-wrap rounded-xl bg-cori-creamLight aspect-[4/5] mb-4 cursor-pointer" onclick="navigateTo('product-detail', '${product.id}')">
+            <img src="${product.images[0]}" onerror="this.src='https://placehold.co/600x750/ece8e4/1e232a?text=${encodeURIComponent(product.name)}'" alt="${product.name}" class="w-full h-full object-cover">
+            
+            <!-- Badges -->
+            <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+              ${product.featured ? '<span class="px-2.5 py-1 bg-cori-blue text-[10px] uppercase tracking-[0.14em] text-white font-semibold rounded-md shadow-sm">Destacado</span>' : ''}
+              ${product.isNew ? '<span class="px-2.5 py-1 bg-white/95 backdrop-blur-sm text-[10px] uppercase tracking-[0.14em] text-cori-blue font-medium rounded-md shadow-sm">Nuevo</span>' : ''}
+            </div>
+
+            <!-- Favorite Heart -->
+            <button onclick="toggleFavorite('${product.id}', event)" aria-label="Guardar en favoritos" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-cori-ink hover:text-cori-blue transition-colors shadow-sm">
+              <svg class="w-4 h-4 ${isFav ? 'fill-cori-blue text-cori-blue' : 'fill-none'}" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+              </svg>
+            </button>
+
+            <!-- Quick Add Overlay on Desktop Hover -->
+            <div class="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:block">
+              <button onclick="event.stopPropagation(); addToCart('${product.id}')" class="w-full py-2.5 bg-white/95 backdrop-blur-sm text-cori-ink hover:bg-cori-blue hover:text-white text-[11px] uppercase tracking-[0.16em] font-medium rounded-lg shadow-md transition-colors">
+                Agregar al carrito
+              </button>
+            </div>
+          </div>
+
+          <div class="flex-1 flex flex-col justify-between space-y-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-cori-muted">${product.category}</p>
+              <h3 class="font-serif text-xl text-cori-ink group-hover:text-cori-blue transition-colors cursor-pointer mt-0.5" onclick="navigateTo('product-detail', '${product.id}')">${product.name}</h3>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-medium text-cori-ink">${formatPrice(product.price)}</span>
+              <span class="text-[11px] text-cori-blue flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Disponible
+              </span>
+            </div>
+            <button onclick="addToCart('${product.id}')" class="sm:hidden w-full mt-2 py-2.5 bg-cori-cream text-cori-ink text-[11px] uppercase tracking-[0.15em] rounded-lg hover:bg-cori-blue hover:text-white transition-colors">
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIEW RENDERERS
+    // =========================================================================
+    function renderCurrentView() {
+      const app = document.getElementById('app-view');
+      switch (state.view) {
+        case 'home': app.innerHTML = renderHomeView(); break;
+        case 'products': app.innerHTML = renderProductsView(); break;
+        case 'product-detail': app.innerHTML = renderProductDetailView(); break;
+        case 'collections': app.innerHTML = renderCollectionsView(); break;
+        case 'about': app.innerHTML = renderAboutView(); break;
+        case 'blog': app.innerHTML = renderBlogView(); break;
+        case 'blog-detail': app.innerHTML = renderBlogDetailView(); break;
+        case 'contact': app.innerHTML = renderContactView(); break;
+        case 'checkout': app.innerHTML = renderCheckoutView(); break;
+        default: app.innerHTML = renderHomeView();
+      }
+      initScrollReveal();
+    }
+
+    // --- A. HOME VIEW ---
+    function renderHomeView() {
+      const featuredProducts = PRODUCTS.filter(p => p.featured).slice(0, 4);
+      const categories = [
+        { name: 'Aretes', img: 'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=800&q=85', desc: 'Luminosidad cerca de tu rostro' },
+        { name: 'Collares', img: 'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=800&q=85', desc: 'Delicadeza en cada capa' },
+        { name: 'Pulseras', img: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=85', desc: 'Sutileza en movimiento' },
+        { name: 'Sets de joyería', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85', desc: 'Regalos con presentación premium' }
+      ];
+
+      return `
+        <!-- HERO SECTION -->
+        <section class="relative min-h-[88vh] flex items-center bg-cori-creamLight overflow-hidden">
+          <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1800&q=85" onerror="this.src='https://placehold.co/1800x1000/ece8e4/1e232a?text=CORI+BLOSS'" alt="CORI BLOSS Editorial" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-cori-ink/60 via-cori-ink/30 to-transparent"></div>
+          </div>
+
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full">
+            <div class="max-w-xl text-white space-y-6 reveal">
+              <p class="text-xs uppercase tracking-[0.28em] text-cori-cream">Arequipa, Perú • Joyería Editorial</p>
+              <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal tracking-wide leading-[1.05]">
+                CORI BLOSS
+              </h1>
+              <p class="font-serif italic text-2xl sm:text-3xl text-cori-cream">
+                «Pequeños detalles, grandes momentos»
+              </p>
+              <p class="text-sm sm:text-base text-white/90 font-light leading-relaxed max-w-md">
+                Piezas femeninas, delicadas y atemporales pensadas para armonizar con tu esencia y acompañarte cada día.
+              </p>
+              <div class="pt-4 flex flex-wrap gap-4">
+                <button onclick="navigateTo('products', {reset: true})" class="px-8 py-4 bg-cori-blue text-white text-xs uppercase tracking-[0.2em] font-medium rounded-lg hover:bg-cori-blueDark transition-all shadow-lg">
+                  Descubrir colección
+                </button>
+                <button onclick="openColorimetryModal()" class="px-7 py-4 bg-white/15 backdrop-blur-md border border-white/50 text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-white hover:text-cori-blue transition-all">
+                  Test de colorimetría
+                </button>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <!-- Experiencia -->
-        <section id="experiencia" class="flat-box">
-            <h2 class="section-title">Experiencia y Voluntariado</h2>
-            <div class="timeline-item" style="background-color: transparent; padding-left: 0;">
-                <span class="timeline-date">Proyecto Internacional</span>
-                <h3 class="timeline-title">Voluntariado - Work and Family (Latinoamérica)</h3>
-                <p style="margin-bottom: 1rem;">
-                    Participación en el desarrollo de la primera encuesta internacional en Latinoamérica sobre seguridad psicológica en organizaciones.
+        <!-- SECTION C: JOYAS QUE CUENTAN TU ESTILO (CATEGORÍAS) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4 reveal">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Categorías</p>
+              <h2 class="font-serif text-4xl sm:text-5xl text-cori-ink">Joyas que cuentan tu estilo</h2>
+            </div>
+            <button onclick="navigateTo('products', {reset: true})" class="text-xs uppercase tracking-[0.18em] text-cori-ink border-b border-cori-ink pb-1 hover:text-cori-blue hover:border-cori-blue transition-colors self-start md:self-auto">
+              Ver catálogo completo →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${categories.map(cat => `
+              <div onclick="navigateTo('products', {category: '${cat.name}', collection: 'Todas'})" class="group cursor-pointer reveal">
+                <div class="editorial-img-wrap rounded-xl aspect-[3/4] bg-cori-creamLight relative mb-4">
+                  <img src="${cat.img}" onerror="this.src='https://placehold.co/600x800/ece8e4/1e232a?text=${encodeURIComponent(cat.name)}'" alt="${cat.name}" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-t from-cori-ink/45 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                  <div class="absolute bottom-5 left-5 right-5 text-white">
+                    <h3 class="font-serif text-2xl sm:text-3xl">${cat.name}</h3>
+                    <p class="text-xs text-white/85 mt-1">${cat.desc}</p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- SECTION D: EDITORIAL DE LA MARCA -->
+        <section class="bg-cori-cream/60 py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div class="lg:col-span-6 grid grid-cols-2 gap-4 reveal">
+                <div class="editorial-img-wrap rounded-xl aspect-[3/4] mt-8">
+                  <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85" onerror="this.src='https://placehold.co/600x800/ece8e4/1e232a?text=Detalles'" alt="Detalles de joyería" class="w-full h-full object-cover">
+                </div>
+                <div class="editorial-img-wrap rounded-xl aspect-[3/4]">
+                  <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85" onerror="this.src='https://placehold.co/600x800/ece8e4/1e232a?text=Cori+Bloss'" alt="Manos con accesorios" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="lg:col-span-6 lg:pl-8 space-y-6 reveal">
+                <p class="text-xs uppercase tracking-[0.22em] text-cori-blue">Esencia Cori Bloss</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-cori-ink leading-tight">La belleza está en los detalles</h2>
+                <p class="text-sm sm:text-base text-cori-muted leading-relaxed">
+                  En Cori Bloss seleccionamos cada pieza con una mirada editorial y femenina. Creemos que una joya no necesita ser excesiva para ser inolvidable: basta una silueta limpia, un acabado delicado y la armonía justa con tu estilo personal.
                 </p>
-                
-                <h4 style="color: var(--color-primary); font-size: 0.95rem; margin-bottom: 0.5rem;">Actividades Clave:</h4>
-                <ul class="skills-tags">
-                    <li>Estrategias de comunicación para difusión</li>
-                    <li>Coordinación de actividades</li>
-                    <li>Promoción de seguridad psicológica organizacional</li>
-                </ul>
+                <p class="text-sm sm:text-base text-cori-muted leading-relaxed">
+                  Nuestros accesorios están pensados para acompañarte desde una mañana tranquila en Arequipa hasta tus celebraciones más especiales, elevando cada momento con naturalidad.
+                </p>
+                <div class="pt-2">
+                  <button onclick="navigateTo('about')" class="px-7 py-3.5 border border-cori-blue text-cori-blue text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blue hover:text-white transition-colors">
+                    Conoce nuestra historia
+                  </button>
+                </div>
+              </div>
             </div>
+          </div>
         </section>
-    </main>
 
-    <!-- Botón Volver Arriba -->
-    <button class="back-to-top" id="backToTop" aria-label="Volver arriba">▲</button>
+        <!-- SECTION E: FAVORITOS CORI BLOSS -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Más vendidos</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-cori-ink">Favoritos Cori Bloss</h2>
+            <p class="text-sm text-cori-muted mt-3">Las piezas más elegidas por nuestra comunidad por su versatilidad, ligereza y brillo atemporal.</p>
+          </div>
 
-    <!-- Notificación Toast -->
-    <div class="toast" id="toast">Texto copiado</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            ${featuredProducts.map(renderProductCard).join('')}
+          </div>
+        </section>
 
-    <footer>
-        <p style="font-weight: 700; font-size: 1.1rem;">Corayma Yanira Tito Cruz</p>
-        <p style="font-size: 0.85rem; color: var(--color-secondary); margin-top: 0.4rem;">
-            Relaciones Públicas & Comunicación Organizacional
-        </p>
-        <p style="font-size: 0.75rem; color: var(--color-bg); margin-top: 1rem;">
-            &copy; Portafolio Diseñado en Flat Design
-        </p>
-    </footer>
+        <!-- SECTION F: PROPUESTA DE VALOR / COLORIMETRÍA -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="bg-cori-blue text-white rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center reveal shadow-lg">
+            <div class="lg:col-span-7 p-8 sm:p-14 space-y-6">
+              <p class="text-xs uppercase tracking-[0.22em] text-cori-cream font-semibold">Diferencial Cori Bloss</p>
+              <h2 class="font-serif text-4xl sm:text-5xl text-white leading-tight">Encuentra las joyas que van contigo</h2>
+              <p class="text-sm sm:text-base text-white/90 leading-relaxed">
+                ¿Dorado, plateado u oro rosa? En Cori Bloss transformamos tu compra en una experiencia personalizada. Realiza nuestro breve <strong>Test de Colorimetría</strong> y descubre qué tonos de joyería armonizan mejor con tu piel y estilo.
+              </p>
+              <div class="pt-2">
+                <button onclick="openColorimetryModal()" class="px-8 py-4 bg-white text-cori-blue text-xs uppercase tracking-[0.18em] font-semibold rounded-lg hover:bg-cori-cream transition-colors shadow-md">
+                  Descubre tu colorimetría
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 h-72 lg:h-full">
+              <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85" onerror="this.src='https://placehold.co/800x800/ece8e4/7690bc?text=Colorimetria'" alt="Colorimetría Cori Bloss" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </section>
 
-    <!-- Interacciones con JavaScript -->
-    <script>
-        // 1. Menú Hamburguesa
-        const hamburger = document.querySelector(".hamburger");
-        const navMenu = document.querySelector(".nav-menu");
-        const navLinks = document.querySelectorAll(".nav-link");
+        <!-- SECTION G: OPINIONES DE CLIENTES CON FOTOGRAFÍAS -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Comunidad & Recomendaciones</p>
+              <h2 class="font-serif text-4xl sm:text-5xl text-cori-ink">Lo que dicen nuestras clientas</h2>
+            </div>
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-cori-cream text-[11px] text-cori-muted self-start sm:self-auto">
+              Contenido de demostración
+            </span>
+          </div>
 
-        hamburger.addEventListener("click", () => {
-            hamburger.classList.toggle("active");
-            navMenu.classList.toggle("active");
-        });
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            ${TESTIMONIALS.map(t => `
+              <article class="bg-cori-creamLight/80 border border-cori-cream rounded-2xl overflow-hidden flex flex-col reveal group">
+                <!-- Fotografía editorial de la joya / clienta -->
+                <div class="relative editorial-img-wrap aspect-[4/3] bg-cori-cream cursor-pointer" onclick="navigateTo('product-detail', '${t.productId}')">
+                  <img src="${t.photo}" onerror="this.src='https://placehold.co/700x525/ece8e4/7690bc?text=${encodeURIComponent(t.productName)}'" alt="${t.productName}" class="w-full h-full object-cover">
+                  <span class="absolute top-3 right-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm text-[10px] uppercase tracking-[0.12em] text-cori-muted rounded-md">
+                    Demo
+                  </span>
+                </div>
 
-        navLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                hamburger.classList.remove("active");
-                navMenu.classList.remove("active");
-            });
-        });
+                <!-- Contenido del testimonio -->
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="flex text-cori-blue text-sm tracking-widest">${'★'.repeat(t.rating)}</div>
+                      <button onclick="navigateTo('product-detail', '${t.productId}')" class="text-[11px] text-cori-blue hover:underline font-medium">
+                        ${t.productName} →
+                      </button>
+                    </div>
+                    <p class="text-cori-ink leading-relaxed italic font-serif text-lg">“${t.text}”</p>
+                  </div>
 
-        // 2. Efecto de Escritura Dinámica (Typing Effect)
-        const typedTextSpan = document.getElementById("typed-text");
-        const roles = [
-            "Relaciones Públicas",
-            "Comunicadora en Formación",
-            "Creación de Contenido",
-            "Atención al Cliente"
-        ];
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
+                  <!-- Avatar y datos de la clienta -->
+                  <div class="pt-4 border-t border-cori-cream flex items-center gap-3">
+                    <img src="${t.avatar}" onerror="this.src='https://placehold.co/100x100/7690bc/ffffff?text=${encodeURIComponent(t.name.charAt(0))}'" alt="${t.name}" class="w-10 h-10 rounded-full object-cover border-2 border-cori-blue/30">
+                    <div>
+                      <p class="text-xs font-semibold text-cori-ink">${t.name}</p>
+                      <p class="text-[11px] text-cori-muted">${t.location} • Clienta verificada (Demo)</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
 
-        function typeEffect() {
-            const currentRole = roles[roleIndex];
-            
-            if (isDeleting) {
-                typedTextSpan.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typedTextSpan.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 40 : 80;
-
-            if (!isDeleting && charIndex === currentRole.length) {
-                typeSpeed = 1800; // Pausa al completar la palabra
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                typeSpeed = 400;
-            }
-
-            setTimeout(typeEffect, typeSpeed);
+    // --- B. PRODUCTS CATALOG VIEW ---
+    function getFilteredProducts() {
+      const f = state.filters;
+      let list = PRODUCTS.filter(p => {
+        if (f.category !== 'Todos' && p.category !== f.category) return false;
+        if (f.collection !== 'Todas' && p.collection !== f.collection) return false;
+        if (f.finish !== 'Todos' && !p.finishes.includes(f.finish)) return false;
+        if (p.price > f.maxPrice) return false;
+        if (f.search.trim()) {
+          const q = f.search.trim().toLowerCase();
+          const match = p.name.toLowerCase().includes(q) ||
+                        p.category.toLowerCase().includes(q) ||
+                        p.shortDesc.toLowerCase().includes(q);
+          if (!match) return false;
         }
+        return true;
+      });
 
-        document.addEventListener("DOMContentLoaded", () => {
-            typeEffect();
-            animateProgressBars();
-        });
+      if (f.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (f.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (f.sort === 'newest') list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+      else list.sort((a, b) => Number(b.featured) - Number(a.featured));
 
-        // 3. ScrollSpy (Destaca el menú activo al hacer scroll)
-        const sections = document.querySelectorAll("section");
-        window.addEventListener("scroll", () => {
-            let current = "";
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 130;
-                if (pageYOffset >= sectionTop) {
-                    current = section.getAttribute("id");
-                }
-            });
+      return list;
+    }
 
-            navLinks.forEach(link => {
-                link.classList.remove("active");
-                if (link.getAttribute("href") === `#${current}`) {
-                    link.classList.add("active");
-                }
-            });
+    function updateFilter(key, value) {
+      state.filters[key] = key === 'maxPrice' ? Number(value) : value;
+      renderCurrentView();
+    }
 
-            // Botón Volver Arriba
-            const backToTopBtn = document.getElementById("backToTop");
-            if (window.scrollY > 300) {
-                backToTopBtn.classList.add("show");
-            } else {
-                backToTopBtn.classList.remove("show");
-            }
-        });
+    function resetFilters() {
+      state.filters = { category: 'Todos', collection: 'Todas', finish: 'Todos', maxPrice: 150, search: '', sort: 'featured' };
+      renderCurrentView();
+    }
 
-        // 4. Animación de Barritas de Progreso
-        function animateProgressBars() {
-            const progressFills = document.querySelectorAll(".progress-bar-fill");
-            progressFills.forEach(fill => {
-                const targetWidth = fill.getAttribute("data-progress");
-                fill.style.width = targetWidth;
-            });
+    function renderProductsView() {
+      const f = state.filters;
+      const filtered = getFilteredProducts();
+      const categories = ['Todos', 'Aretes', 'Collares', 'Pulseras', 'Sets de joyería', 'Complementos'];
+      const finishes = ['Todos', 'Dorado', 'Plateado', 'Oro Rosa', 'Estándar'];
+
+      return `
+        <section class="bg-cori-cream/50 py-16 border-b border-cori-cream text-center px-4">
+          <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Catálogo Oficial</p>
+          <h1 class="font-serif text-4xl sm:text-6xl text-cori-ink">Nuestras Joyas</h1>
+          <p class="text-sm text-cori-muted max-w-xl mx-auto mt-3">Explora piezas delicadas de acero inoxidable, sets de regalo y complementos de cuidado diseñados para acompañarte cada día.</p>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <!-- Filters Bar -->
+          <div class="bg-white border border-cori-cream rounded-2xl p-5 sm:p-6 mb-10 space-y-5">
+            <!-- Category Pills -->
+            <div class="flex flex-wrap gap-2">
+              ${categories.map(cat => `
+                <button onclick="updateFilter('category', '${cat}')" class="px-4 py-2 text-xs uppercase tracking-[0.14em] rounded-lg transition-colors ${f.category === cat ? 'bg-cori-blue text-white' : 'bg-cori-creamLight text-cori-ink hover:bg-cori-cream'}">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Search, Finish, Price & Sort Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-cori-cream/70">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-cori-muted mb-1.5">Buscar</label>
+                <input type="text" value="${f.search}" oninput="updateFilter('search', this.value)" placeholder="Nombre o tipo..." class="w-full px-3.5 py-2.5 text-sm border border-cori-cream rounded-lg focus:outline-none focus:border-cori-blue">
+              </div>
+
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-cori-muted mb-1.5">Acabado / Color</label>
+                <select onchange="updateFilter('finish', this.value)" class="w-full px-3.5 py-2.5 text-sm border border-cori-cream rounded-lg bg-white focus:outline-none focus:border-cori-blue">
+                  ${finishes.map(fin => `<option value="${fin}" ${f.finish === fin ? 'selected' : ''}>${fin}</option>`).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-cori-muted mb-1.5">Precio máximo: <strong class="text-cori-ink">S/${f.maxPrice}</strong></label>
+                <input type="range" min="30" max="150" step="5" value="${f.maxPrice}" onchange="updateFilter('maxPrice', this.value)" class="w-full accent-cori-blue mt-2">
+              </div>
+
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-cori-muted mb-1.5">Ordenar por</label>
+                <select onchange="updateFilter('sort', this.value)" class="w-full px-3.5 py-2.5 text-sm border border-cori-cream rounded-lg bg-white focus:outline-none focus:border-cori-blue">
+                  <option value="featured" ${f.sort === 'featured' ? 'selected' : ''}>Popularidad</option>
+                  <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>Novedades</option>
+                  <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>Precio: menor a mayor</option>
+                  <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>Precio: mayor a menor</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-cori-muted pt-1">
+              <span>Mostrando <strong class="text-cori-ink">${filtered.length}</strong> ${filtered.length === 1 ? 'producto' : 'productos'}</span>
+              <button onclick="resetFilters()" class="text-cori-blue hover:underline">Limpiar filtros</button>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          ${filtered.length === 0 ? `
+            <div class="text-center py-20 space-y-4">
+              <p class="font-serif text-3xl text-cori-ink">No encontramos joyas con esos filtros</p>
+              <p class="text-sm text-cori-muted">Prueba ampliando el rango de precio o seleccionando otra categoría.</p>
+              <button onclick="resetFilters()" class="px-6 py-3 bg-cori-blue text-white text-xs uppercase tracking-[0.16em] rounded-lg hover:bg-cori-blueDark transition-colors">
+                Ver todos los productos
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              ${filtered.map(renderProductCard).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    // --- C. PRODUCT DETAIL VIEW ---
+    const detailState = {
+      productId: null,
+      activeImage: '',
+      selectedFinish: '',
+      qty: 1
+    };
+
+    function selectDetailImage(url) {
+      detailState.activeImage = url;
+      const mainImg = document.getElementById('detail-main-img');
+      if (mainImg) mainImg.src = url;
+    }
+
+    function selectDetailFinish(finish) {
+      detailState.selectedFinish = finish;
+      renderCurrentView();
+    }
+
+    function changeDetailQty(delta) {
+      detailState.qty = Math.max(1, detailState.qty + delta);
+      const qtyEl = document.getElementById('detail-qty-val');
+      if (qtyEl) qtyEl.textContent = detailState.qty;
+    }
+
+    function addDetailProductToCart(productId) {
+      addToCart(productId, detailState.qty, detailState.selectedFinish);
+      openCartDrawer();
+    }
+
+    function renderProductDetailView() {
+      const product = PRODUCTS.find(p => p.id === state.selectedProductId) || PRODUCTS[0];
+      if (detailState.productId !== product.id) {
+        detailState.productId = product.id;
+        detailState.activeImage = product.images[0];
+        detailState.selectedFinish = product.finishes[0] || 'Estándar';
+        detailState.qty = 1;
+      }
+
+      const isFav = state.favorites.includes(product.id);
+      const related = PRODUCTS.filter(p => p.id !== product.id && (p.category === product.category || p.featured)).slice(0, 4);
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <button onclick="navigateTo('products')" class="text-xs uppercase tracking-[0.16em] text-cori-muted hover:text-cori-blue mb-8 inline-block">
+            ← Volver al catálogo
+          </button>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Gallery -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="rounded-2xl overflow-hidden bg-cori-creamLight aspect-[4/5]">
+                <img id="detail-main-img" src="${detailState.activeImage}" onerror="this.src='https://placehold.co/800x1000/ece8e4/1e232a?text=${encodeURIComponent(product.name)}'" alt="${product.name}" class="w-full h-full object-cover">
+              </div>
+              ${product.images.length > 1 ? `
+                <div class="grid grid-cols-4 gap-3">
+                  ${product.images.map(img => `
+                    <button onclick="selectDetailImage('${img}')" class="rounded-xl overflow-hidden aspect-square border-2 ${detailState.activeImage === img ? 'border-cori-blue' : 'border-transparent'} hover:border-cori-blue transition-colors">
+                      <img src="${img}" alt="${product.name}" class="w-full h-full object-cover">
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Info -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="space-y-2">
+                <p class="text-xs uppercase tracking-[0.2em] text-cori-blue">${product.category}</p>
+                <h1 class="font-serif text-4xl sm:text-5xl text-cori-ink">${product.name}</h1>
+                <div class="flex items-center gap-4 pt-2">
+                  <span class="text-2xl font-medium text-cori-ink">${formatPrice(product.price)}</span>
+                  <span class="text-xs text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">● Disponible en stock</span>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-base text-cori-muted leading-relaxed">${product.description}</p>
+
+              <!-- Finish Selector -->
+              <div class="space-y-2.5 pt-2">
+                <p class="text-xs uppercase tracking-[0.16em] text-cori-ink font-medium">Acabado / Color: <span class="text-cori-blue">${detailState.selectedFinish}</span></p>
+                <div class="flex flex-wrap gap-2.5">
+                  ${product.finishes.map(fin => `
+                    <button onclick="selectDetailFinish('${fin}')" class="px-4 py-2 text-xs rounded-lg border transition-colors ${detailState.selectedFinish === fin ? 'border-cori-blue bg-cori-blue/10 text-cori-blue font-medium' : 'border-cori-cream text-cori-ink hover:border-cori-blue'}">
+                      ${fin}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Quantity & Add to Cart -->
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <div class="inline-flex items-center border border-cori-cream rounded-lg">
+                  <button onclick="changeDetailQty(-1)" class="px-4 py-3 text-sm text-cori-ink hover:bg-cori-creamLight">−</button>
+                  <span id="detail-qty-val" class="px-4 py-3 text-sm font-medium">${detailState.qty}</span>
+                  <button onclick="changeDetailQty(1)" class="px-4 py-3 text-sm text-cori-ink hover:bg-cori-creamLight">+</button>
+                </div>
+
+                <button onclick="addDetailProductToCart('${product.id}')" class="flex-1 py-3.5 px-6 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blueDark transition-colors shadow-sm">
+                  Agregar al carrito
+                </button>
+
+                <button onclick="toggleFavorite('${product.id}')" aria-label="Favorito" class="p-3.5 border border-cori-cream rounded-lg text-cori-ink hover:border-cori-blue hover:text-cori-blue transition-colors">
+                  <svg class="w-5 h-5 ${isFav ? 'fill-cori-blue text-cori-blue' : 'fill-none'}" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Materials & Care Details -->
+              <div class="border-t border-cori-cream pt-6 space-y-4 text-sm text-cori-muted">
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.16em] text-cori-ink font-semibold mb-1">Materiales</h3>
+                  <p>${product.materials}</p>
+                </div>
+                <div>
+                  <h3 class="text-xs uppercase tracking-[0.16em] text-cori-ink font-semibold mb-1">Envíos y Cuidados</h3>
+                  <p>Envíos a todo el Perú y recojo coordinado en Arequipa. Guarda tu joya en un lugar seco y límpiala suavemente con paño de microfibra.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Products -->
+          <div class="mt-24 pt-14 border-t border-cori-cream">
+            <h2 class="font-serif text-3xl sm:text-4xl text-cori-ink mb-10">También te puede gustar</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              ${related.map(renderProductCard).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- D. COLLECTIONS VIEW ---
+    function renderCollectionsView() {
+      return `
+        <section class="bg-cori-cream/50 py-16 border-b border-cori-cream text-center px-4">
+          <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Curaduría Editorial</p>
+          <h1 class="font-serif text-4xl sm:text-6xl text-cori-ink">Colecciones</h1>
+          <p class="text-sm text-cori-muted max-w-xl mx-auto mt-3">Cuatro universos de diseño pensados para cada faceta de tu estilo personal.</p>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+          ${COLLECTIONS.map((col, idx) => `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+              <div class="lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}">
+                <div class="editorial-img-wrap rounded-2xl aspect-[16/11] bg-cori-creamLight">
+                  <img src="${col.image}" onerror="this.src='https://placehold.co/900x620/ece8e4/1e232a?text=${encodeURIComponent(col.title)}'" alt="${col.title}" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="lg:col-span-6 space-y-5 ${idx % 2 === 1 ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'}">
+                <p class="text-xs uppercase tracking-[0.22em] text-cori-blue">${col.subtitle}</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-cori-ink">${col.title}</h2>
+                <p class="text-sm sm:text-base text-cori-muted leading-relaxed">${col.description}</p>
+                <div class="pt-2">
+                  <button onclick="navigateTo('products', {collection: '${col.id}', category: 'Todos'})" class="px-7 py-3.5 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blueDark transition-colors">
+                    Explorar colección
+                  </button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    // --- E. ABOUT US VIEW ---
+    function renderAboutView() {
+      return `
+        <section class="bg-cori-cream/50 py-16 border-b border-cori-cream text-center px-4">
+          <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Arequipa, Perú</p>
+          <h1 class="font-serif text-4xl sm:text-6xl text-cori-ink">Sobre Cori Bloss</h1>
+          <p class="text-sm text-cori-muted max-w-xl mx-auto mt-3">Pequeños detalles seleccionados con delicadeza para iluminar tus grandes momentos.</p>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+            <div class="lg:col-span-6 editorial-img-wrap rounded-2xl aspect-[4/5]">
+              <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85" onerror="this.src='https://placehold.co/800x1000/ece8e4/1e232a?text=Cori+Bloss'" alt="Historia Cori Bloss" class="w-full h-full object-cover">
+            </div>
+            <div class="lg:col-span-6 space-y-6">
+              <p class="text-xs uppercase tracking-[0.22em] text-cori-blue">Nuestra Esencia</p>
+              <h2 class="font-serif text-4xl sm:text-5xl text-cori-ink leading-tight">Joyería femenina pensada para armonizar contigo</h2>
+              <p class="text-sm sm:text-base text-cori-muted leading-relaxed">
+                Cori Bloss nace en Arequipa con el propósito de ofrecer una experiencia de compra cercana, estética y personalizada. Seleccionamos cuidadosamente accesorios de acero inoxidable y diseños atemporales que combinan ligereza, durabilidad y sofisticación.
+              </p>
+              <p class="text-sm sm:text-base text-cori-muted leading-relaxed">
+                Más allá de vender una pieza, queremos ayudarte a descubrir qué tonos y siluetas resaltan tu belleza natural. Por eso integramos la asesoría de colorimetría como parte esencial de nuestra identidad.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+            <div class="p-8 bg-cori-creamLight rounded-2xl border border-cori-cream space-y-3">
+              <p class="text-xs uppercase tracking-[0.18em] text-cori-blue font-semibold">01. Selección cuidada</p>
+              <h3 class="font-serif text-2xl text-cori-ink">Detalles que perduran</h3>
+              <p class="text-sm text-cori-muted leading-relaxed">Priorizamos materiales hipoalergénicos y acabados delicados pensados para el uso cotidiano.</p>
+            </div>
+            <div class="p-8 bg-cori-creamLight rounded-2xl border border-cori-cream space-y-3">
+              <p class="text-xs uppercase tracking-[0.18em] text-cori-blue font-semibold">02. Colorimetría</p>
+              <h3 class="font-serif text-2xl text-cori-ink">Compra con propósito</h3>
+              <p class="text-sm text-cori-muted leading-relaxed">Nuestro test interactivo te guía para elegir entre dorado, plateado u oro rosa según tu subtono.</p>
+            </div>
+            <div class="p-8 bg-cori-creamLight rounded-2xl border border-cori-cream space-y-3">
+              <p class="text-xs uppercase tracking-[0.18em] text-cori-blue font-semibold">03. Experiencia</p>
+              <h3 class="font-serif text-2xl text-cori-ink">Presentación memorable</h3>
+              <p class="text-sm text-cori-muted leading-relaxed">Cada pedido se prepara con dedicación para que abrirlo sea un momento especial.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- F. BLOG VIEW ---
+    function renderBlogView() {
+      return `
+        <section class="bg-cori-cream/50 py-16 border-b border-cori-cream text-center px-4">
+          <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Diario Editorial</p>
+          <h1 class="font-serif text-4xl sm:text-6xl text-cori-ink">Blog Cori Bloss</h1>
+          <p class="text-sm text-cori-muted max-w-xl mx-auto mt-3">Guías de estilo, colorimetría y consejos para cuidar y combinar tus joyas favoritas.</p>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            ${BLOG_POSTS.map(post => `
+              <article onclick="navigateTo('blog-detail', '${post.id}')" class="group cursor-pointer flex flex-col bg-white border border-cori-cream rounded-2xl overflow-hidden reveal">
+                <div class="editorial-img-wrap aspect-[16/10] bg-cori-creamLight">
+                  <img src="${post.image}" onerror="this.src='https://placehold.co/800x500/ece8e4/1e232a?text=Blog'" alt="${post.title}" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div class="space-y-2.5">
+                    <p class="text-[11px] uppercase tracking-[0.16em] text-cori-blue">${post.category} • ${post.readTime}</p>
+                    <h2 class="font-serif text-2xl text-cori-ink group-hover:text-cori-blue transition-colors leading-snug">${post.title}</h2>
+                    <p class="text-sm text-cori-muted leading-relaxed">${post.excerpt}</p>
+                  </div>
+                  <span class="text-xs uppercase tracking-[0.16em] text-cori-blue font-medium pt-2 inline-block">Leer más →</span>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBlogDetailView() {
+      const post = BLOG_POSTS.find(p => p.id === state.selectedBlogId) || BLOG_POSTS[0];
+      return `
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+          <button onclick="navigateTo('blog')" class="text-xs uppercase tracking-[0.16em] text-cori-muted hover:text-cori-blue">← Volver al Blog</button>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-cori-blue">
+              <span>${post.category}</span>
+              <span>•</span>
+              <span class="text-cori-muted">${post.date} • ${post.readTime}</span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl text-cori-ink leading-tight">${post.title}</h1>
+          </div>
+          <div class="rounded-2xl overflow-hidden aspect-[16/10] bg-cori-creamLight">
+            <img src="${post.image}" onerror="this.src='https://placehold.co/900x560/ece8e4/1e232a?text=Blog'" alt="${post.title}" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-5 text-base text-cori-muted leading-relaxed">
+            ${post.content.map(p => `<p>${p}</p>`).join('')}
+          </div>
+          <div class="p-6 bg-cori-cream/60 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 mt-10">
+            <div>
+              <p class="font-serif text-2xl text-cori-ink">¿Lista para encontrar tus piezas ideales?</p>
+              <p class="text-xs text-cori-muted">Descubre qué metales armonizan contigo en menos de un minuto.</p>
+            </div>
+            <button onclick="openColorimetryModal()" class="px-6 py-3 bg-cori-blue text-white text-xs uppercase tracking-[0.16em] rounded-lg whitespace-nowrap">
+              Hacer test
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // --- G. CONTACT VIEW ---
+    function renderContactView() {
+      return `
+        <section class="bg-cori-cream/50 py-16 border-b border-cori-cream text-center px-4">
+          <p class="text-xs uppercase tracking-[0.22em] text-cori-blue mb-2">Atención Personalizada</p>
+          <h1 class="font-serif text-4xl sm:text-6xl text-cori-ink">Contáctanos</h1>
+          <p class="text-sm text-cori-muted max-w-xl mx-auto mt-3">¿Tienes dudas sobre un producto, envíos en Arequipa o regalos personalizados? Escríbenos.</p>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Form -->
+            <div class="lg:col-span-7 bg-white border border-cori-cream rounded-2xl p-8">
+              <h2 class="font-serif text-3xl text-cori-ink mb-6">Envíanos un mensaje</h2>
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Nombre completo *</label>
+                  <input type="text" id="contact-name" required class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg focus:outline-none focus:border-cori-blue" placeholder="Tu nombre">
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Correo electrónico *</label>
+                  <input type="email" id="contact-email" required class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg focus:outline-none focus:border-cori-blue" placeholder="tu@correo.com">
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Motivo de consulta *</label>
+                  <select id="contact-reason" required class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg bg-white focus:outline-none focus:border-cori-blue">
+                    <option value="Consulta sobre productos">Consulta sobre productos</option>
+                    <option value="Estado de pedido / Envíos">Estado de pedido / Envíos</option>
+                    <option value="Asesoría de colorimetría">Asesoría de colorimetría</option>
+                    <option value="Regalos personalizados">Regalos personalizados</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Mensaje *</label>
+                  <textarea id="contact-message" rows="4" required class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg focus:outline-none focus:border-cori-blue" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blueDark transition-colors">
+                  Enviar mensaje
+                </button>
+              </form>
+              <div id="contact-success" class="hidden mt-6 p-5 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-emerald-900">
+                ¡Gracias por escribirnos! Hemos recibido tu mensaje de demostración correctamente. Te responderemos a la brevedad.
+              </div>
+            </div>
+
+            <!-- Info & WhatsApp -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="p-8 bg-cori-creamLight rounded-2xl border border-cori-cream space-y-5">
+                <h3 class="font-serif text-3xl text-cori-ink">Canales directos</h3>
+                <div class="space-y-3 text-sm text-cori-muted">
+                  <p><strong class="text-cori-ink">Ubicación:</strong> Arequipa, Perú (Tienda Virtual)</p>
+                  <p><strong class="text-cori-ink">Horario de atención:</strong> Lunes a Sábado, 9:00 a.m. – 7:00 p.m.</p>
+                  <p><strong class="text-cori-ink">Correo:</strong> hola@coribloss.pe</p>
+                </div>
+                <a href="https://wa.me/51900000000?text=Hola%20Cori%20Bloss%2C%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20sus%20joyas." target="_blank" rel="noopener" class="block w-full text-center py-3.5 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blueDark transition-colors">
+                  Escribir por WhatsApp
+                </a>
+                <p class="text-[11px] text-cori-muted text-center">[Enlace de WhatsApp configurable con el número oficial de la marca]</p>
+              </div>
+
+              <div class="p-8 bg-white rounded-2xl border border-cori-cream space-y-4">
+                <h3 class="font-serif text-2xl text-cori-ink">Síguenos</h3>
+                <div class="grid grid-cols-2 gap-3 text-xs uppercase tracking-[0.14em]">
+                  <a href="https://instagram.com" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">Instagram</a>
+                  <a href="https://tiktok.com" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">TikTok</a>
+                  <a href="https://facebook.com" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">Facebook</a>
+                  <a href="https://pinterest.com" target="_blank" rel="noopener" class="p-3 text-center border border-cori-cream rounded-lg hover:border-cori-blue hover:text-cori-blue transition-colors">Pinterest</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-success').classList.remove('hidden');
+      showToast('Mensaje enviado correctamente');
+    }
+
+    // --- H. STEP-BY-STEP CHECKOUT VIEW (DEMO) ---
+    function getShippingCost() {
+      if (state.checkoutData.deliveryMethod === 'recojo') return 0;
+      return state.checkoutData.department.toLowerCase() === 'arequipa' ? 10 : 18;
+    }
+
+    function renderCheckoutView() {
+      if (state.checkoutStep === 6 && state.lastOrder) {
+        const o = state.lastOrder;
+        return `
+          <section class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+            <div class="bg-white border border-cori-cream rounded-2xl p-8 sm:p-12 text-center space-y-6 shadow-sm">
+              <div class="w-16 h-16 mx-auto rounded-full bg-cori-blue/15 text-cori-blue flex items-center justify-center text-2xl">✓</div>
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-cori-blue font-semibold">Pedido de demostración registrado</p>
+                <h1 class="font-serif text-4xl sm:text-5xl text-cori-ink mt-2">¡Gracias por tu pedido, ${o.customer.fullName.split(' ')[0]}!</h1>
+                <p class="text-sm text-cori-muted mt-2">Número de pedido demo: <strong class="text-cori-ink">${o.id}</strong></p>
+              </div>
+
+              <div class="p-4 bg-cori-creamLight rounded-xl text-xs text-cori-muted">
+                <strong>Estado:</strong> ${o.status}<br/>
+                Este es un flujo de compra demostrativo. No se ha realizado ningún cobro real.
+              </div>
+
+              <div class="text-left border-t border-b border-cori-cream py-6 space-y-4 text-sm">
+                <h3 class="font-serif text-2xl text-cori-ink">Resumen de compra</h3>
+                ${o.items.map(i => `
+                  <div class="flex justify-between text-cori-muted">
+                    <span>${i.qty}x ${i.name} (${i.finish})</span>
+                    <span class="text-cori-ink">${formatPrice(i.price * i.qty)}</span>
+                  </div>
+                `).join('')}
+                <div class="pt-3 border-t border-cori-cream/70 space-y-1">
+                  <div class="flex justify-between text-cori-muted"><span>Subtotal</span><span>${formatPrice(o.subtotal)}</span></div>
+                  <div class="flex justify-between text-cori-muted"><span>Envío (${o.deliveryMethod === 'recojo' ? 'Recojo coordinado' : 'A domicilio'})</span><span>${formatPrice(o.shipping)}</span></div>
+                  <div class="flex justify-between font-medium text-base text-cori-ink pt-1"><span>Total</span><span>${formatPrice(o.total)}</span></div>
+                </div>
+              </div>
+
+              <div class="text-left text-xs text-cori-muted space-y-1">
+                <p><strong class="text-cori-ink">Entrega:</strong> ${o.address.address}, ${o.address.district}, ${o.address.province}, ${o.address.department}</p>
+                <p><strong class="text-cori-ink">Contacto:</strong> ${o.customer.email} • ${o.customer.phone}</p>
+                <p><strong class="text-cori-ink">Método de pago elegido:</strong> ${o.paymentMethod}</p>
+              </div>
+
+              <div class="pt-4 flex flex-wrap justify-center gap-4">
+                <button onclick="navigateTo('home')" class="px-7 py-3.5 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blueDark transition-colors">
+                  Volver al inicio
+                </button>
+                <button onclick="navigateTo('products', {reset: true})" class="px-7 py-3.5 border border-cori-blue text-cori-blue text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blue hover:text-white transition-colors">
+                  Seguir explorando
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      const steps = ['Datos', 'Dirección', 'Entrega', 'Pago', 'Resumen'];
+      const subtotal = getCartSubtotal();
+      const shipping = getShippingCost();
+      const total = subtotal + shipping;
+      const d = state.checkoutData;
+
+      return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <!-- Demo Banner -->
+          <div class="mb-8 p-4 bg-cori-blue/10 border border-cori-blue/25 rounded-xl flex items-center justify-between gap-4 text-xs text-cori-ink">
+            <span><strong>Proceso de compra de demostración:</strong> Explora el flujo completo paso a paso. No se realizan cobros reales.</span>
+            <button onclick="navigateTo('products')" class="underline text-cori-blue whitespace-nowrap">Seguir comprando</button>
+          </div>
+
+          <!-- Stepper -->
+          <div class="flex items-center justify-between max-w-2xl mx-auto mb-12">
+            ${steps.map((label, i) => {
+              const num = i + 1;
+              const active = state.checkoutStep === num;
+              const done = state.checkoutStep > num;
+              return `
+                <div class="flex flex-col items-center flex-1">
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium ${active ? 'bg-cori-blue text-white' : done ? 'bg-cori-ink text-white' : 'bg-cori-cream text-cori-muted'}">
+                    ${done ? '✓' : num}
+                  </div>
+                  <span class="text-[11px] mt-1.5 ${active ? 'text-cori-ink font-medium' : 'text-cori-muted'}">${label}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Left Form Column -->
+            <div class="lg:col-span-7 bg-white border border-cori-cream rounded-2xl p-6 sm:p-8">
+              ${state.checkoutStep === 1 ? `
+                <h2 class="font-serif text-3xl text-cori-ink mb-6">Paso 1: Datos del comprador</h2>
+                <form onsubmit="submitCheckoutStep1(event)" class="space-y-4">
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Nombres y apellidos *</label>
+                    <input type="text" id="chk-name" value="${d.fullName}" required class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg focus:outline-none focus:border-cori-blue">
+                  </div>
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Correo electrónico *</label>
+                    <input type="email" id="chk-email" value="${d.email}" required class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg focus:outline-none focus:border-cori-blue">
+                  </div>
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Número de celular *</label>
+                    <input type="tel" id="chk-phone" value="${d.phone}" required placeholder="Ej. 999 999 999" class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg focus:outline-none focus:border-cori-blue">
+                  </div>
+                  <div class="pt-4">
+                    <button type="submit" class="w-full py-3.5 bg-cori-ink text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blue transition-colors">Continuar a dirección</button>
+                  </div>
+                </form>
+              ` : ''}
+
+              ${state.checkoutStep === 2 ? `
+                <h2 class="font-serif text-3xl text-cori-ink mb-6">Paso 2: Dirección de entrega</h2>
+                <form onsubmit="submitCheckoutStep2(event)" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Departamento *</label>
+                      <select id="chk-dept" class="w-full px-3 py-3 text-sm border border-cori-cream rounded-lg bg-white">
+                        <option value="Arequipa" ${d.department === 'Arequipa' ? 'selected' : ''}>Arequipa</option>
+                        <option value="Lima" ${d.department === 'Lima' ? 'selected' : ''}>Lima</option>
+                        <option value="Cusco" ${d.department === 'Cusco' ? 'selected' : ''}>Cusco</option>
+                        <option value="La Libertad" ${d.department === 'La Libertad' ? 'selected' : ''}>La Libertad</option>
+                        <option value="Otro departamento" ${d.department === 'Otro departamento' ? 'selected' : ''}>Otro departamento</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Provincia *</label>
+                      <input type="text" id="chk-prov" value="${d.province}" required class="w-full px-3 py-3 text-sm border border-cori-cream rounded-lg">
+                    </div>
+                    <div>
+                      <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Distrito *</label>
+                      <input type="text" id="chk-dist" value="${d.district}" required class="w-full px-3 py-3 text-sm border border-cori-cream rounded-lg">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Dirección exacta *</label>
+                    <input type="text" id="chk-addr" value="${d.address}" required placeholder="Av. / Calle / Urb. / Nro." class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg">
+                  </div>
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1.5">Referencia de entrega</label>
+                    <input type="text" id="chk-ref" value="${d.reference}" placeholder="Ej. Frente al parque, casa blanca..." class="w-full px-4 py-3 text-sm border border-cori-cream rounded-lg">
+                  </div>
+                  <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="setCheckoutStep(1)" class="px-6 py-3.5 border border-cori-cream text-xs uppercase tracking-wider rounded-lg">Atrás</button>
+                    <button type="submit" class="flex-1 py-3.5 bg-cori-ink text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blue transition-colors">Continuar a entrega</button>
+                  </div>
+                </form>
+              ` : ''}
+
+              ${state.checkoutStep === 3 ? `
+                <h2 class="font-serif text-3xl text-cori-ink mb-6">Paso 3: Método de entrega</h2>
+                <div class="space-y-4">
+                  <label class="flex items-start gap-4 p-4 border rounded-xl cursor-pointer ${d.deliveryMethod === 'domicilio' ? 'border-cori-blue bg-cori-blue/5' : 'border-cori-cream'}">
+                    <input type="radio" name="delivery" value="domicilio" ${d.deliveryMethod === 'domicilio' ? 'checked' : ''} onchange="updateCheckoutField('deliveryMethod', 'domicilio')" class="mt-1 accent-cori-blue">
+                    <div class="flex-1">
+                      <div class="flex justify-between text-sm font-medium text-cori-ink">
+                        <span>Envío a domicilio</span>
+                        <span>${d.department === 'Arequipa' ? 'S/10.00' : 'S/18.00'}</span>
+                      </div>
+                      <p class="text-xs text-cori-muted mt-1">Entrega coordinada en tu dirección (${d.department === 'Arequipa' ? '24–48h hábiles en Arequipa' : '2–5 días hábiles a nivel nacional'}).</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-4 p-4 border rounded-xl cursor-pointer ${d.deliveryMethod === 'recojo' ? 'border-cori-blue bg-cori-blue/5' : 'border-cori-cream'}">
+                    <input type="radio" name="delivery" value="recojo" ${d.deliveryMethod === 'recojo' ? 'checked' : ''} onchange="updateCheckoutField('deliveryMethod', 'recojo')" class="mt-1 accent-cori-blue">
+                    <div class="flex-1">
+                      <div class="flex justify-between text-sm font-medium text-cori-ink">
+                        <span>Recojo coordinado en Arequipa</span>
+                        <span>Gratis (S/0.00)</span>
+                      </div>
+                      <p class="text-xs text-cori-muted mt-1">Coordinamos el punto y horario de entrega en Arequipa una vez confirmado tu pedido.</p>
+                    </div>
+                  </label>
+
+                  <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="setCheckoutStep(2)" class="px-6 py-3.5 border border-cori-cream text-xs uppercase tracking-wider rounded-lg">Atrás</button>
+                    <button type="button" onclick="setCheckoutStep(4)" class="flex-1 py-3.5 bg-cori-ink text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blue transition-colors">Continuar a pago</button>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${state.checkoutStep === 4 ? `
+                <h2 class="font-serif text-3xl text-cori-ink mb-6">Paso 4: Método de pago</h2>
+                <div class="space-y-3">
+                  ${['Yape', 'Plin', 'Transferencia bancaria', 'Otros métodos (próximamente)'].map(method => `
+                    <label class="flex items-start gap-4 p-4 border rounded-xl cursor-pointer ${d.paymentMethod === method ? 'border-cori-blue bg-cori-blue/5' : 'border-cori-cream'}">
+                      <input type="radio" name="payment" value="${method}" ${d.paymentMethod === method ? 'checked' : ''} onchange="updateCheckoutField('paymentMethod', '${method}')" class="mt-1 accent-cori-blue">
+                      <div class="flex-1">
+                        <p class="text-sm font-medium text-cori-ink">${method}</p>
+                        <p class="text-xs text-cori-muted mt-1">[Espacio configurable para datos oficiales de Cori Bloss]</p>
+                      </div>
+                    </label>
+                  `).join('')}
+
+                  <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="setCheckoutStep(3)" class="px-6 py-3.5 border border-cori-cream text-xs uppercase tracking-wider rounded-lg">Atrás</button>
+                    <button type="button" onclick="setCheckoutStep(5)" class="flex-1 py-3.5 bg-cori-ink text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blue transition-colors">Revisar resumen</button>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${state.checkoutStep === 5 ? `
+                <h2 class="font-serif text-3xl text-cori-ink mb-6">Paso 5: Resumen del pedido</h2>
+                <div class="space-y-4 text-sm text-cori-muted">
+                  <div class="p-4 bg-cori-creamLight rounded-xl space-y-1">
+                    <p><strong class="text-cori-ink">Compradora:</strong> ${d.fullName} (${d.email} • ${d.phone})</p>
+                    <p><strong class="text-cori-ink">Dirección:</strong> ${d.address}, ${d.district}, ${d.province}, ${d.department}</p>
+                    <p><strong class="text-cori-ink">Entrega:</strong> ${d.deliveryMethod === 'recojo' ? 'Recojo coordinado (Gratis)' : 'Envío a domicilio'}</p>
+                    <p><strong class="text-cori-ink">Pago elegido:</strong> ${d.paymentMethod}</p>
+                  </div>
+
+                  <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="setCheckoutStep(4)" class="px-6 py-3.5 border border-cori-cream text-xs uppercase tracking-wider rounded-lg">Atrás</button>
+                    <button type="button" onclick="confirmDemoOrder()" class="flex-1 py-4 bg-cori-blue text-white text-xs uppercase tracking-[0.18em] font-medium rounded-lg hover:bg-cori-blueDark transition-colors shadow-md">
+                      Confirmar pedido
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Right Order Summary -->
+            <div class="lg:col-span-5">
+              <div class="bg-cori-creamLight/80 border border-cori-cream rounded-2xl p-6 space-y-5 sticky top-28">
+                <h3 class="font-serif text-2xl text-cori-ink">Tu pedido</h3>
+                <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                  ${state.cart.map(item => `
+                    <div class="flex items-center gap-3 text-sm">
+                      <img src="${item.image}" class="w-12 h-14 object-cover rounded-lg">
+                      <div class="flex-1 min-w-0">
+                        <p class="text-cori-ink font-medium truncate">${item.name}</p>
+                        <p class="text-xs text-cori-muted">${item.qty} x ${formatPrice(item.price)} • ${item.finish}</p>
+                      </div>
+                      <span class="text-cori-ink font-medium">${formatPrice(item.price * item.qty)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="border-t border-cori-cream pt-4 space-y-2 text-sm">
+                  <div class="flex justify-between text-cori-muted"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+                  <div class="flex justify-between text-cori-muted"><span>Costo de envío</span><span>${formatPrice(shipping)}</span></div>
+                  <div class="flex justify-between text-base font-medium text-cori-ink pt-2 border-t border-cori-cream">
+                    <span>Total a pagar</span>
+                    <span>${formatPrice(total)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function setCheckoutStep(step) {
+      state.checkoutStep = step;
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function submitCheckoutStep1(e) {
+      e.preventDefault();
+      state.checkoutData.fullName = document.getElementById('chk-name').value.trim();
+      state.checkoutData.email = document.getElementById('chk-email').value.trim();
+      state.checkoutData.phone = document.getElementById('chk-phone').value.trim();
+      setCheckoutStep(2);
+    }
+
+    function submitCheckoutStep2(e) {
+      e.preventDefault();
+      state.checkoutData.department = document.getElementById('chk-dept').value;
+      state.checkoutData.province = document.getElementById('chk-prov').value.trim();
+      state.checkoutData.district = document.getElementById('chk-dist').value.trim();
+      state.checkoutData.address = document.getElementById('chk-addr').value.trim();
+      state.checkoutData.reference = document.getElementById('chk-ref').value.trim();
+      setCheckoutStep(3);
+    }
+
+    function updateCheckoutField(field, value) {
+      state.checkoutData[field] = value;
+      renderCurrentView();
+    }
+
+    function confirmDemoOrder() {
+      const subtotal = getCartSubtotal();
+      const shipping = getShippingCost();
+      const order = {
+        id: `CB-DEMO-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+        date: new Date().toLocaleDateString('es-PE'),
+        status: 'Pedido de demostración registrado — Pendiente de coordinación',
+        items: [...state.cart],
+        subtotal,
+        shipping,
+        total: subtotal + shipping,
+        deliveryMethod: state.checkoutData.deliveryMethod,
+        paymentMethod: state.checkoutData.paymentMethod,
+        customer: {
+          fullName: state.checkoutData.fullName,
+          email: state.checkoutData.email,
+          phone: state.checkoutData.phone
+        },
+        address: {
+          department: state.checkoutData.department,
+          province: state.checkoutData.province,
+          district: state.checkoutData.district,
+          address: state.checkoutData.address,
+          reference: state.checkoutData.reference
         }
+      };
 
-        // 5. Botón Volver Arriba
-        document.getElementById("backToTop").addEventListener("click", () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+      state.orders.unshift(order);
+      state.lastOrder = order;
+      state.cart = [];
+      saveState();
+      setCheckoutStep(6);
+      showToast('Pedido de demostración confirmado');
+    }
 
-        // 6. Función para copiar contacto al portapapeles con fallback seguro
-        function copyToClipboard(text, message) {
-            const tempInput = document.createElement("input");
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
-            
-            showToast(message);
+    // =========================================================================
+    // 8. LIVE SEARCH MODAL
+    // =========================================================================
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      const input = document.getElementById('live-search-input');
+      input.value = '';
+      handleLiveSearch('');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('search-modal').classList.add('hidden');
+    }
+
+    function handleLiveSearch(query) {
+      const container = document.getElementById('live-search-results');
+      const q = query.trim().toLowerCase();
+      const matches = q
+        ? PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+        : PRODUCTS.slice(0, 4);
+
+      if (matches.length === 0) {
+        container.innerHTML = `<p class="text-sm text-cori-muted text-center py-8">No encontramos resultados para "${query}".</p>`;
+        return;
+      }
+
+      container.innerHTML = matches.map(p => `
+        <div onclick="closeSearchModal(); navigateTo('product-detail', '${p.id}')" class="flex items-center gap-4 py-3 cursor-pointer hover:bg-cori-creamLight px-2 rounded-lg transition-colors">
+          <img src="${p.images[0]}" class="w-12 h-14 object-cover rounded-lg">
+          <div class="flex-1">
+            <p class="font-serif text-lg text-cori-ink">${p.name}</p>
+            <p class="text-xs text-cori-muted">${p.category} • ${formatPrice(p.price)}</p>
+          </div>
+          <span class="text-xs text-cori-blue">Ver →</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE COLORIMETRY TEST MODAL
+    // =========================================================================
+    const COLORIMETRY_QUESTIONS = [
+      {
+        q: 'Observa las venas de la parte interna de tu muñeca bajo luz natural. ¿De qué tono lucen?',
+        options: [
+          { label: 'Verdosas o oliva', score: 'calida' },
+          { label: 'Azuladas o violáceas', score: 'fria' },
+          { label: 'Una mezcla entre azul y verde', score: 'neutra' }
+        ]
+      },
+      {
+        q: '¿Qué colores de ropa sientes que iluminan más tu rostro?',
+        options: [
+          { label: 'Crema, beige, terracota, verde oliva', score: 'calida' },
+          { label: 'Blanco puro, azul polvo, gris, negro', score: 'fria' },
+          { label: 'Tanto tonos cálidos como fríos suaves', score: 'neutra' }
+        ]
+      },
+      {
+        q: '¿Cómo reacciona tu piel al exponerse al sol?',
+        options: [
+          { label: 'Se broncea con facilidad', score: 'calida' },
+          { label: 'Se enrojece fácilmente antes de broncearse', score: 'fria' },
+          { label: 'Un punto intermedio', score: 'neutra' }
+        ]
+      }
+    ];
+
+    function openColorimetryModal() {
+      state.colorimetry = { step: 0, answers: [] };
+      renderColorimetryStep();
+      document.getElementById('colorimetry-modal').classList.remove('hidden');
+    }
+
+    function closeColorimetryModal() {
+      document.getElementById('colorimetry-modal').classList.add('hidden');
+    }
+
+    function renderColorimetryStep() {
+      const container = document.getElementById('colorimetry-content');
+      const step = state.colorimetry.step;
+
+      if (step < COLORIMETRY_QUESTIONS.length) {
+        const current = COLORIMETRY_QUESTIONS[step];
+        container.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex justify-between items-center text-xs text-cori-muted">
+              <span>Pregunta ${step + 1} de ${COLORIMETRY_QUESTIONS.length}</span>
+              <div class="w-32 h-1.5 bg-cori-cream rounded-full overflow-hidden">
+                <div class="h-full bg-cori-blue transition-all" style="width: ${((step + 1) / COLORIMETRY_QUESTIONS.length) * 100}%"></div>
+              </div>
+            </div>
+            <h4 class="font-serif text-2xl sm:text-3xl text-cori-ink leading-snug">${current.q}</h4>
+            <div class="space-y-3">
+              ${current.options.map(opt => `
+                <button onclick="answerColorimetry('${opt.score}')" class="w-full text-left p-4 border border-cori-cream rounded-xl hover:border-cori-blue hover:bg-cori-blue/5 transition-all text-sm text-cori-ink">
+                  ${opt.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // Calculate result
+        const counts = { calida: 0, fria: 0, neutra: 0 };
+        state.colorimetry.answers.forEach(a => counts[a]++);
+        let resultKey = 'neutra';
+        if (counts.calida > counts.fria && counts.calida >= counts.neutra) resultKey = 'calida';
+        else if (counts.fria > counts.calida && counts.fria >= counts.neutra) resultKey = 'fria';
+
+        const profiles = {
+          calida: {
+            title: 'Armonía Cálida — Dorado & Oro 18k',
+            desc: 'Los acabados dorados iluminan tu piel de forma natural y resaltan tu calidez. Te favorecen especialmente las piezas en baño de oro y tonos crema.'
+          },
+          fria: {
+            title: 'Armonía Fría — Plateado & Perlas',
+            desc: 'Los metales plateados de brillo limpio y las perlas frescas potencian tu luminosidad natural con una elegancia serena.'
+          },
+          neutra: {
+            title: 'Armonía Neutra — Oro, Plata & Oro Rosa',
+            desc: '¡Tienes la mayor versatilidad! Tanto el dorado como el plateado y el oro rosa armonizan contigo. Puedes incluso mezclar metales.'
+          }
+        };
+
+        const profile = profiles[resultKey];
+        const recs = PRODUCTS.filter(p => p.colorimetry.includes(resultKey)).slice(0, 3);
+
+        container.innerHTML = `
+          <div class="space-y-6">
+            <div class="p-5 bg-cori-blue/10 rounded-xl border border-cori-blue/20 space-y-2">
+              <p class="text-xs uppercase tracking-[0.18em] text-cori-blue font-semibold">Tu resultado</p>
+              <h4 class="font-serif text-3xl text-cori-ink">${profile.title}</h4>
+              <p class="text-sm text-cori-muted leading-relaxed">${profile.desc}</p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-cori-ink font-medium mb-3">Joyas recomendadas para ti</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                ${recs.map(p => `
+                  <div onclick="closeColorimetryModal(); navigateTo('product-detail', '${p.id}')" class="cursor-pointer group border border-cori-cream rounded-xl p-2.5 hover:border-cori-blue transition-colors">
+                    <img src="${p.images[0]}" class="w-full aspect-square object-cover rounded-lg mb-2">
+                    <p class="font-serif text-base text-cori-ink group-hover:text-cori-blue truncate">${p.name}</p>
+                    <p class="text-xs text-cori-muted">${formatPrice(p.price)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex justify-between pt-2">
+              <button onclick="openColorimetryModal()" class="text-xs uppercase tracking-wider text-cori-muted hover:text-cori-ink">Repetir test</button>
+              <button onclick="closeColorimetryModal(); navigateTo('products')" class="px-6 py-2.5 bg-cori-ink text-white text-xs uppercase tracking-[0.16em] rounded-lg">Ver catálogo</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerColorimetry(score) {
+      state.colorimetry.answers.push(score);
+      state.colorimetry.step++;
+      renderColorimetryStep();
+    }
+
+    // =========================================================================
+    // 10. ACCOUNT / FAVORITES / DEMO ORDERS MODAL
+    // =========================================================================
+    let currentAccountTab = 'profile';
+    function openAccountModal(tab = 'profile') {
+      currentAccountTab = tab;
+      document.getElementById('account-modal').classList.remove('hidden');
+      switchAccountTab(tab);
+    }
+
+    function closeAccountModal() {
+      document.getElementById('account-modal').classList.add('hidden');
+    }
+
+    function switchAccountTab(tab) {
+      currentAccountTab = tab;
+      ['profile', 'favorites', 'orders'].forEach(t => {
+        const btn = document.getElementById(`acc-tab-${t}`);
+        btn.classList.toggle('border-cori-blue', t === tab);
+        btn.classList.toggle('text-cori-ink', t === tab);
+        btn.classList.toggle('border-transparent', t !== tab);
+        btn.classList.toggle('text-cori-muted', t !== tab);
+      });
+
+      const body = document.getElementById('account-modal-body');
+
+      if (tab === 'profile') {
+        if (state.user) {
+          body.innerHTML = `
+            <div class="space-y-5">
+              <div class="p-5 bg-cori-creamLight rounded-xl border border-cori-cream">
+                <p class="text-xs uppercase tracking-wider text-cori-blue mb-1">Sesión activa (Demo)</p>
+                <p class="font-serif text-2xl text-cori-ink">${state.user.name}</p>
+                <p class="text-sm text-cori-muted">${state.user.email}</p>
+              </div>
+              <button onclick="logoutDemoUser()" class="px-5 py-2.5 border border-cori-cream text-xs uppercase tracking-wider text-cori-muted hover:text-red-700 rounded-lg">Cerrar sesión</button>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <form onsubmit="loginDemoUser(event)" class="space-y-4">
+              <p class="text-xs text-cori-muted">Inicia sesión o regístrate en modo demostración para guardar tu nombre en tus pedidos.</p>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1">Nombre</label>
+                <input type="text" id="demo-user-name" required placeholder="Ej. Sofía Paredes" class="w-full px-4 py-2.5 text-sm border border-cori-cream rounded-lg">
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-cori-muted mb-1">Correo electrónico</label>
+                <input type="email" id="demo-user-email" required placeholder="sofia@correo.com" class="w-full px-4 py-2.5 text-sm border border-cori-cream rounded-lg">
+              </div>
+              <button type="submit" class="w-full py-3 bg-cori-ink text-white text-xs uppercase tracking-[0.18em] rounded-lg hover:bg-cori-blue transition-colors">
+                Ingresar (Modo Demo)
+              </button>
+            </form>
+          `;
         }
-
-        function showToast(message) {
-            const toast = document.getElementById("toast");
-            toast.textContent = message;
-            toast.classList.add("show");
-            setTimeout(() => {
-                toast.classList.remove("show");
-            }, 2500);
+      } else if (tab === 'favorites') {
+        const favProducts = PRODUCTS.filter(p => state.favorites.includes(p.id));
+        if (favProducts.length === 0) {
+          body.innerHTML = `<p class="text-sm text-cori-muted text-center py-8">Aún no has guardado joyas en favoritos.</p>`;
+        } else {
+          body.innerHTML = `<div class="space-y-3">` + favProducts.map(p => `
+            <div class="flex items-center gap-4 p-3 border border-cori-cream rounded-xl">
+              <img src="${p.images[0]}" class="w-14 h-16 object-cover rounded-lg cursor-pointer" onclick="closeAccountModal(); navigateTo('product-detail', '${p.id}')">
+              <div class="flex-1">
+                <p class="font-serif text-lg text-cori-ink cursor-pointer" onclick="closeAccountModal(); navigateTo('product-detail', '${p.id}')">${p.name}</p>
+                <p class="text-xs text-cori-muted">${formatPrice(p.price)}</p>
+              </div>
+              <button onclick="addToCart('${p.id}')" class="px-3 py-1.5 bg-cori-blue text-white text-xs rounded-lg">Añadir</button>
+              <button onclick="toggleFavorite('${p.id}'); switchAccountTab('favorites')" class="text-xs text-cori-muted hover:text-red-700 px-2">✕</button>
+            </div>
+          `).join('') + `</div>`;
         }
-    </script>
+      } else if (tab === 'orders') {
+        if (state.orders.length === 0) {
+          body.innerHTML = `<p class="text-sm text-cori-muted text-center py-8">Todavía no has realizado pedidos de demostración.</p>`;
+        } else {
+          body.innerHTML = `<div class="space-y-4">` + state.orders.map(o => `
+            <div class="p-4 border border-cori-cream rounded-xl space-y-2 text-xs">
+              <div class="flex justify-between font-medium text-cori-ink">
+                <span>${o.id}</span>
+                <span>${formatPrice(o.total)}</span>
+              </div>
+              <p class="text-cori-muted">${o.date} • ${o.status}</p>
+              <p class="text-cori-muted">${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</p>
+            </div>
+          `).join('') + `</div>`;
+        }
+      }
+    }
+
+    function loginDemoUser(e) {
+      e.preventDefault();
+      state.user = {
+        name: document.getElementById('demo-user-name').value.trim(),
+        email: document.getElementById('demo-user-email').value.trim()
+      };
+      saveState();
+      switchAccountTab('profile');
+      showToast(`Bienvenida, ${state.user.name}`);
+    }
+
+    function logoutDemoUser() {
+      state.user = null;
+      saveState();
+      switchAccountTab('profile');
+      showToast('Sesión cerrada');
+    }
+
+    // =========================================================================
+    // 11. POLICY MODAL
+    // =========================================================================
+    function openPolicyModal(key) {
+      const p = POLICIES[key];
+      if (!p) return;
+      document.getElementById('policy-modal-title').textContent = p.title;
+      document.getElementById('policy-modal-body').innerHTML = p.content;
+      document.getElementById('policy-modal').classList.remove('hidden');
+    }
+
+    function closePolicyModal() {
+      document.getElementById('policy-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 12. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderBadges();
+      navigateTo('home');
+    });
+  </script>
 </body>
 </html>
